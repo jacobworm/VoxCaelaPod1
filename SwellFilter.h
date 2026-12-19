@@ -18,8 +18,8 @@ enum BiquadParameter {
 #define MIN_Q        	1.0
 #define MAX_GAIN 		18.0
 #define MIN_GAIN 		-18.0
-#define MAX_F_RANGE		1.0 // allowing for a frequency range that can go up to double the original frequency
-#define MIN_F_RANGE		-0.5 // allowing for a frequency range that can go down to half the original frequency
+#define MAX_F_RANGE		2.0 // allowing for a frequency range of two octaves upwards
+#define MIN_F_RANGE		-2.0 // allowing for a frequency range of two octaves downwards
 #define MAX_Q_RANGE		4.0 
 #define MIN_Q_RANGE		-4.0
 #define MAX_G_RANGE		18.0
@@ -53,10 +53,11 @@ class SwellFilter
         float Process(float input);
         void setPedalControl(float value);
         float getPedalControl();
-        void setBandParameters(int band, BiquadParameter param, float value);
+        void setBandParameter(int band, BiquadParameter param, float value);
         void validateFilterParameters(SwellFilterParams& params);
         void updateFilterCoefficients(int band);
         float getBandParameter(int band, BiquadParameter param);
+        SwellFilterParams getBandParameters(int band);
 
     private:
         float sampleRate_;

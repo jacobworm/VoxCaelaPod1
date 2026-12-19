@@ -2,6 +2,7 @@
 #include "daisysp.h"
 #include "SwellFilter.h"
 #include "Control.h"
+#include "SwellPedalInput.h"
 
 using namespace daisy;
 using namespace daisysp;
@@ -16,34 +17,154 @@ static SwellFilter swellFilterL(SAMPLE_RATE);
 static SwellFilter swellFilterR(SAMPLE_RATE);
 static Control control(&swellFilterL, &swellFilterR, &hw);
 
+static BiquadParameter m_param;
+static int m_band;
+static int32_t  inc;
+static float swellPedalValue = 1.0f; // Default value for swell pedal (no effect)
 
+AnalogControl SwellPedal;
+SwellPedalInput swellPedalInput(&SwellPedal);
 
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size)
 {
 	hw.ProcessAllControls();
+	swellPedalValue = swellPedalInput.updatePedalValue();
+	swellFilterL.setPedalControl(swellPedalValue);
+	swellFilterR.setPedalControl(swellPedalValue);
+
 	for (size_t i = 0; i < size; i++)
 	{
 		out[0][i] = swellFilterL.Process(in[0][i]);
 		out[1][i] = swellFilterR.Process(in[1][i]);
 	}
+	
 }
 
 int main(void)
 
 {
-	hw.Init();
-	
 	LEDcolors[0].Init(Color::PresetColor::RED);
-	LEDcolors[1].Init(Color::PresetColor::GOLD);
-	LEDcolors[2].Init(Color::PresetColor::GREEN);
-	LEDcolors[3].Init(Color::PresetColor::BLUE);
+	LEDcolors[1].Init(Color::PresetColor::GREEN);
+	LEDcolors[2].Init(Color::PresetColor::BLUE);
+	LEDcolors[3].Init(Color::PresetColor::GOLD);
 	LEDcolors[4].Init(Color::PresetColor::PURPLE);
-	LEDcolors[5].Init(Color::PresetColor::WHITE);
-	LEDcolors[6].Init(Color::PresetColor::OFF);
+	LEDcolors[5].Init(Color::PresetColor::CYAN);
+	LEDcolors[6].Init(Color::PresetColor::WHITE);
+	LEDcolors[7].Init(Color::PresetColor::OFF);
 
+	hw.Init();
+	hw.seed.StartLog(true);
 	hw.SetAudioBlockSize(4); // number of samples handled per callback
 	hw.SetAudioSampleRate(SaiHandle::Config::SampleRate::SAI_48KHZ);
+	
+
+	// Potentiometer control,
+	//From example knob.cpp
+	//This is our ADC configuration
+	AdcChannelConfig adcConfig[3];
+	//Configure pin 21 as an ADC input. This is where we'll read the knob.
+	adcConfig[0].InitSingle(seed::D21); // Pod KNOB_1
+    adcConfig[1].InitSingle(seed::D15); // Pod KNOB_2
+    adcConfig[2].InitSingle(seed::D16); // SwellPedal A7 Pin
+	
+	//adcConfig.InitSingle(hw.seed.GetPin(16)); // Pin 16 is connected to the A7 pointer on the Daisy Pod.
+
+	//Initialize the adc with the config we just made
+	hw.seed.adc.Init(adcConfig, 3);
+	
+	// Re-point Pod's built-in knobs to the new ADC buffer pointers
+    hw.knob1.Init(hw.seed.adc.GetPtr(0), hw.AudioCallbackRate());
+    hw.knob2.Init(hw.seed.adc.GetPtr(1), hw.AudioCallbackRate());
+
+	SwellPedal.Init(hw.seed.adc.GetPtr(2), hw.AudioCallbackRate(), false, false, 0.002f); // Initialize SwellPedal with ADC pointer and sample rate
+
 	hw.StartAdc();
 	hw.StartAudio(AudioCallback);
-	while(1) {}
+
+	while(1) {
+
+		// Buttons and encoder control:::::::::::
+
+		hw.ProcessDigitalControls();
+
+		// Encoder control
+		hw.encoder.Debounce();
+    	inc = hw.encoder.Increment();
+		if (inc < 0) {
+			control.decreaseParameterValue();
+		}
+		else if (inc > 0) {
+			control.increaseParameterValue();
+		}
+
+		// Button 1 control, Band selection
+		if (hw.button1.RisingEdge()) {
+			control.setBand();
+		}
+		// Button 2 control, Parameter selection
+		if (hw.button2.RisingEdge()) {
+			control.setParameter();
+		}
+		if(hw.button1.RisingEdge() && hw.button2.RisingEdge()) { // By pressing both buttons at the same time, callibrate the swell pedal input
+			swellPedalInput.callibratePedal();
+		}
+		
+		// LED control:::::::::::::::::::::::::::
+
+		hw.ClearLeds();
+		// LED control, led2, Parameter selection
+		m_param = control.getCurrentParameter();
+		switch (m_param) {
+        case GAIN:
+            hw.led2.SetColor(LEDcolors[0]); // Set LED2 to RED for FREQ
+            break;
+        case FREQ:
+            hw.led2.SetColor(LEDcolors[1]); // Set LED2 to GREEN for FREQ
+            break;
+        case Q:
+            hw.led2.SetColor(LEDcolors[2]); // Set LED2 to BLUE for Q
+            break;        
+        case G_RANGE:
+            hw.led2.SetColor(LEDcolors[3]); // Set LED2 to GOLD for F_RANGE
+            break;
+        case F_RANGE:
+            hw.led2.SetColor(LEDcolors[4]); // Set LED2 to PURPLE for Q_RANGE
+            break;
+        case Q_RANGE:
+            hw.led2.SetColor(LEDcolors[5]); // Set LED2 to ORANGE for G_RANGE
+            break;
+		}
+		// LED control, led1, Band selection
+		m_band = control.getCurrentBand();
+		switch (m_band){
+			case 0:
+			hw.led1.SetColor(LEDcolors[0]); // Set LED1 to RED for Band 0
+			break;
+			case 1:
+			hw.led1.SetColor(LEDcolors[1]); // Set LED1 to GREEN for Band 1
+			break;
+			case 2:
+			hw.led1.SetColor(LEDcolors[2]); // Set LED1 to BLUE for Band 2
+			break;
+			case 3:
+			hw.led1.SetColor(LEDcolors[3]); // Set LED1 to GOLD for Band 3
+			break;
+			case 4:
+			hw.led1.SetColor(LEDcolors[4]); // Set LED1 to PURPLE for Band 4
+			break;
+			case 5:
+			hw.led1.SetColor(LEDcolors[5]); // Set LED1 to CYAN for Band 5
+			break;
+			case 6:
+			hw.led1.SetColor(LEDcolors[6]); // Set LED1 to WHITE for Band 6
+			break;
+		}
+		hw.UpdateLeds();
+		
+		// Print current band and parameter values to the serial console
+		control.printParameters();
+		
+		//wait 1 ms
+        System::Delay(1);
+	}
 }
