@@ -4,8 +4,13 @@
 class CoeffSmoothing
 {
     public:
-        CoeffSmoothing(float sampleRate);
-        ~CoeffSmoothing();
+        CoeffSmoothing() : sampleRate_(48000.0f), tau_(0.05f) {
+            setTau(tau_);
+        };
+        CoeffSmoothing(float sampleRate): sampleRate_(sampleRate), tau_(0.05f), prevOutput_(0.0f) {
+            setTau(tau_);
+        };
+        ~CoeffSmoothing(){};
         void Init(float sampleRate){
             sampleRate_ = sampleRate;
             tau_ = 0.05f; // Default time constant
@@ -25,5 +30,5 @@ class CoeffSmoothing
         float sampleRate_;
         float tau_;
         float smoothingFactor_;
-        float prevOutput_;
+        float prevOutput_=0.0f;
 };

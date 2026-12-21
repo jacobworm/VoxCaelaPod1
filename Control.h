@@ -23,7 +23,7 @@ private:
     SwellFilter *m_filterRight;
     DaisyPod *m_hw;
     int m_band = 0;
-    BiquadParameter m_param = FREQ;
+    BiquadParameter m_param = GAIN;
     SwellFilterParams m_parameters;
 };
 

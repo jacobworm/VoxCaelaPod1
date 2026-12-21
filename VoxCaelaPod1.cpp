@@ -8,7 +8,7 @@ using namespace daisy;
 using namespace daisysp;
 
 #define SAMPLE_RATE 		48000 // Set to 48000 or 96000
-#define NUM_COLORS 				7
+#define NUM_COLORS 				8
 
 static Color LEDcolors[NUM_COLORS];
 static DaisyPod hw;
@@ -20,14 +20,16 @@ static Control control(&swellFilterL, &swellFilterR, &hw);
 static BiquadParameter m_param;
 static int m_band;
 static int32_t  inc;
-static float swellPedalValue = 1.0f; // Default value for swell pedal (no effect)
+//static float swellPedalValue = 1.0f; // Default value for swell pedal (no effect)
+int counter = 0; // Counter for printing parameters every 100 iterations
 
 AnalogControl SwellPedal;
 SwellPedalInput swellPedalInput(&SwellPedal);
+volatile float swellPedalValue = 1.0f; // Default value for swell pedal (no effect)
 
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size)
 {
-	hw.ProcessAllControls();
+	hw.ProcessAnalogControls();
 	swellPedalValue = swellPedalInput.updatePedalValue();
 	swellFilterL.setPedalControl(swellPedalValue);
 	swellFilterR.setPedalControl(swellPedalValue);
@@ -36,8 +38,10 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
 	{
 		out[0][i] = swellFilterL.Process(in[0][i]);
 		out[1][i] = swellFilterR.Process(in[1][i]);
-	}
-	
+		// Pass trough for testing
+		//out[0][i] = (in[0][i]);
+		//out[1][i] = (in[1][i]);
+	}	
 }
 
 int main(void)
@@ -53,7 +57,7 @@ int main(void)
 	LEDcolors[7].Init(Color::PresetColor::OFF);
 
 	hw.Init();
-	hw.seed.StartLog(true);
+	hw.seed.StartLog(false); // Runs log, true makes application wait for USB connection before continuing
 	hw.SetAudioBlockSize(4); // number of samples handled per callback
 	hw.SetAudioSampleRate(SaiHandle::Config::SampleRate::SAI_48KHZ);
 	
@@ -62,7 +66,7 @@ int main(void)
 	//From example knob.cpp
 	//This is our ADC configuration
 	AdcChannelConfig adcConfig[3];
-	//Configure pin 21 as an ADC input. This is where we'll read the knob.
+	
 	adcConfig[0].InitSingle(seed::D21); // Pod KNOB_1
     adcConfig[1].InitSingle(seed::D15); // Pod KNOB_2
     adcConfig[2].InitSingle(seed::D16); // SwellPedal A7 Pin
@@ -85,10 +89,13 @@ int main(void)
 
 		// Buttons and encoder control:::::::::::
 
-		hw.ProcessDigitalControls();
+		//hw.ProcessDigitalControls();
+		//hw.ProcessAllControls(); // Process all controls (buttons, encoder, knobs, etc.)
+		hw.ProcessDigitalControls(); // Process digital controls (buttons, encoder). Debounce is called in this function.
+		//swellPedalValue = swellPedalInput.updatePedalValue();
 
 		// Encoder control
-		hw.encoder.Debounce();
+		//hw.encoder.Debounce();
     	inc = hw.encoder.Increment();
 		if (inc < 0) {
 			control.decreaseParameterValue();
@@ -105,8 +112,8 @@ int main(void)
 		if (hw.button2.RisingEdge()) {
 			control.setParameter();
 		}
-		if(hw.button1.RisingEdge() && hw.button2.RisingEdge()) { // By pressing both buttons at the same time, callibrate the swell pedal input
-			swellPedalInput.callibratePedal();
+		if((hw.button1.Pressed() && hw.button2.RisingEdge()) || (hw.button2.Pressed() && hw.button1.RisingEdge())) { // By pressing both buttons at the same time, callibrate the swell pedal input
+			swellPedalInput.calibratePedal();
 		}
 		
 		// LED control:::::::::::::::::::::::::::
@@ -160,11 +167,13 @@ int main(void)
 			break;
 		}
 		hw.UpdateLeds();
-		
-		// Print current band and parameter values to the serial console
-		control.printParameters();
-		
+		if (counter % 200000 == 0) { // Print parameters every 10000 iterations
+			control.printParameters();
+			counter = 0; // Reset counter after printing
+		}
+		counter++;
+
 		//wait 1 ms
-        System::Delay(1);
+        //System::Delay(100);
 	}
 }

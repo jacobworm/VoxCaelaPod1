@@ -3,17 +3,36 @@
 
 #define num_coeffs 3
 constexpr float PI = 3.14159265358979323846f;
+/*
+Coefficient smoothing is implemented using the CoeffSmoothing class to avoid abrupt changes in filter coefficients. 
+a and b are active coefficients, while a_target and b_target are the target coefficients sent to the CoeffSmoothing instances.
+*/
 
 class BiQuadFilter
 {
     public:
-        BiQuadFilter();
-        ~BiQuadFilter();
+        BiQuadFilter() : sampleRate_(48000.0f) {
+            for (int i = 0; i < num_coeffs; i++) {
+                coeffSmootherA[i]= CoeffSmoothing(sampleRate_);
+                coeffSmootherB[i]= CoeffSmoothing(sampleRate_);
+            }
+            Init(sampleRate_);
+        };
+        BiQuadFilter(float sampleRate) : sampleRate_(sampleRate) {
+            for (int i = 0; i < num_coeffs; i++) {
+                coeffSmootherA[i]= CoeffSmoothing(sampleRate_);
+                coeffSmootherB[i]= CoeffSmoothing(sampleRate_);
+            }
+            Init(sampleRate_);
+        };
+        ~BiQuadFilter(){};
         void Init(float sampleRate){
             sampleRate_ = sampleRate; // Initialisere til fladt filter
             x1_ = x2_ = y1_ = y2_ = 0.0;
             a[0] = 1.0;
             b[0] = 1.0;
+            a_target[0] = 1.0;
+            b_target[0] = 1.0;
             for (int i = 1; i < num_coeffs; i++) {
                 a[i] = 0.0;
                 b[i] = 0.0;
@@ -47,10 +66,11 @@ class BiQuadFilter
             a_target[1] = -2.0 * cos_w0;
             a_target[2] = 1.0 - alpha;
 
+            float a_0_inv = 1/a_target[0]; // Store the original a[0] value for normalization
             // Normalize coefficients
             for (int i = 0; i < 3; i++) {
-                b_target[i] /= a_target[0];
-                a_target[i] /= a_target[0];
+                b_target[i] *= a_0_inv;
+                a_target[i] *= a_0_inv;
             }
         };
         void calcHighPassCoeffs(float freq, float Q, float gain){
@@ -66,10 +86,11 @@ class BiQuadFilter
             a_target[1] = -2.0 * cos_w0;
             a_target[2] = 1.0 - alpha;
 
+            float a_0_inv = 1/a_target[0]; // Store the inverse of a[0] for normalization
             // Normalize coefficients
             for (int i = 0; i < 3; i++) {
-                b_target[i] /= a_target[0];
-                a_target[i] /= a_target[0];
+                b_target[i] *= a_0_inv;
+                a_target[i] *= a_0_inv;
             }
         };
         void calcPeakingCoeffs(float freq, float Q, float gain){
@@ -85,10 +106,11 @@ class BiQuadFilter
 			a_target[1] = -2.0 * cos_w0;
 			a_target[2] = 1.0 - alpha / A;
 
+            float a_0_inv = 1/a_target[0]; // Store the inverse of a[0] for normalization
             // Normalize coefficients
             for (int i = 0; i < 3; i++) {
-                b_target[i] /= a_target[0];
-                a_target[i] /= a_target[0];
+                b_target[i] *= a_0_inv;
+                a_target[i] *= a_0_inv;
             }
         };
         void calcLowShelfCoeffs(float freq, float Q, float gain){
@@ -104,10 +126,11 @@ class BiQuadFilter
             a_target[1] = -2.0 * ((A - 1.0) + (A + 1.0) * cos_w0);
             a_target[2] = (A + 1.0) + (A - 1.0) * cos_w0 - 2.0 * sqrt(A) * alpha;
 
+            float a_0_inv = 1/a_target[0]; // Store the inverse of a[0] for normalization
             // Normalize coefficients
             for (int i = 0; i < 3; i++) {
-                b_target[i] /= a_target[0];
-                a_target[i] /= a_target[0];
+                b_target[i] *= a_0_inv;
+                a_target[i] *= a_0_inv;
             }
         };
         void calcHighShelfCoeffs(float freq, float Q, float gain){
@@ -123,10 +146,11 @@ class BiQuadFilter
             a_target[1] = -2.0 * ((A - 1.0) + (A + 1.0) * cos_w0);
             a_target[2] = (A + 1.0) + (A - 1.0) * cos_w0 - 2.0 * sqrt(A) * alpha;
 
+            float a_0_inv = 1/a_target[0]; // Store the inverse of a[0] for normalization
             // Normalize coefficients
             for (int i = 0; i < 3; i++) {
-                b_target[i] /= a_target[0];
-                a_target[i] /= a_target[0];
+                b_target[i] *= a_0_inv;
+                a_target[i] *= a_0_inv;
             }
         };
 private:

@@ -14,15 +14,16 @@ void SwellFilter::Init(float sampleRate)
     {
         m_BiquadFilter[i].Init(sampleRate_);
     }
-
 }
 float SwellFilter::Process(float input)
 {
     float output = input;
+    
     for (int i = 0; i < Num_Bands; i++) // Process input trough cascaded biquad filters
     {
         output = m_BiquadFilter[i].Process(output);
     }
+    
     return output;
 } 
 void SwellFilter::setBandParameter(int band, BiquadParameter param, float value)
@@ -32,6 +33,16 @@ void SwellFilter::setBandParameter(int band, BiquadParameter param, float value)
         {
             switch(param)
             {
+                case GAIN:
+                    if (m_SwellFilterParams[band].gain != value) {
+                        m_SwellFilterParams[band].gain = value;
+                        if (m_SwellFilterParams[band].gain > MAX_GAIN)
+                            m_SwellFilterParams[band].gain = MAX_GAIN;
+                        if (m_SwellFilterParams[band].gain < MIN_GAIN)
+                            m_SwellFilterParams[band].gain = MIN_GAIN;
+                        update = true;
+                    }
+                    break;
                 case FREQ:
                     if (m_SwellFilterParams[band].freq != value) {
                         m_SwellFilterParams[band].freq = value;
@@ -52,13 +63,13 @@ void SwellFilter::setBandParameter(int band, BiquadParameter param, float value)
                         update = true;
                     }
                     break;
-                case GAIN:
-                    if (m_SwellFilterParams[band].gain != value) {
-                        m_SwellFilterParams[band].gain = value;
-                        if (m_SwellFilterParams[band].gain > MAX_GAIN)
-                            m_SwellFilterParams[band].gain = MAX_GAIN;
-                        if (m_SwellFilterParams[band].gain < MIN_GAIN)
-                            m_SwellFilterParams[band].gain = MIN_GAIN;
+                case G_RANGE:
+                    if (m_SwellFilterParams[band].g_range != value) {
+                        m_SwellFilterParams[band].g_range = value;
+                        if (m_SwellFilterParams[band].g_range > MAX_G_RANGE)
+                            m_SwellFilterParams[band].g_range = MAX_G_RANGE;
+                        if (m_SwellFilterParams[band].g_range < MIN_G_RANGE)
+                            m_SwellFilterParams[band].g_range = MIN_G_RANGE;
                         update = true;
                     }
                     break;
@@ -79,16 +90,6 @@ void SwellFilter::setBandParameter(int band, BiquadParameter param, float value)
                             m_SwellFilterParams[band].q_range = MAX_Q_RANGE;
                         if (m_SwellFilterParams[band].q_range < MIN_Q_RANGE)
                             m_SwellFilterParams[band].q_range = MIN_Q_RANGE;
-                        update = true;
-                    }
-                    break;
-                case G_RANGE:
-                    if (m_SwellFilterParams[band].g_range != value) {
-                        m_SwellFilterParams[band].g_range = value;
-                        if (m_SwellFilterParams[band].g_range > MAX_G_RANGE)
-                            m_SwellFilterParams[band].g_range = MAX_G_RANGE;
-                        if (m_SwellFilterParams[band].g_range < MIN_G_RANGE)
-                            m_SwellFilterParams[band].g_range = MIN_G_RANGE;
                         update = true;
                     }
                     break;

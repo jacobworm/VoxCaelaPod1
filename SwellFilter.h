@@ -4,12 +4,13 @@
 #include "BiQuadFilter.h"
 
 enum BiquadParameter {
-    FREQ = 0,
-    Q = 1,
-    GAIN = 2,
-    F_RANGE = 3,
-    Q_RANGE = 4,
-    G_RANGE = 5
+    GAIN = 0,
+    FREQ = 1,
+    Q = 2,
+    G_RANGE = 3,
+    F_RANGE = 4,
+    Q_RANGE = 5
+    
 };
 
 #define MAX_FREQ		20000.0
@@ -35,12 +36,12 @@ enum BiquadParameter {
 
 typedef struct _SwellFilterParams
 {
+    float gain;
     float freq;
     float Q;
-    float gain;
+    float g_range;
     float f_range;
     float q_range;
-    float g_range;
 } SwellFilterParams;
 
 class SwellFilter
@@ -66,12 +67,12 @@ class SwellFilter
         BiQuadFilter m_BiquadFilter[Num_Bands];
 
         SwellFilterParams m_SwellFilterParams[Num_Bands] = {
-            { 20.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f },
-            { 200.0f, 1.0f, -2.0f, 0.0f, 0.0f, 0.0f },
-            { 400.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f },
-            { 800.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f },
-            { 1600.0f, 1.0f, 6.0f, 0.0f, 0.0f, 0.0f },
-            { 3200.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f },
-            { 5000.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f }
+            { 0.0f, 20.0f, 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 200.0f, 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 400.0f, 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 800.0f, 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1600.0f, 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 3200.0f, 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 6400.0f, 1.0f, 0.0f, 0.0f, 0.0f }
         };
 };        

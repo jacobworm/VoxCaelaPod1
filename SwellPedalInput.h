@@ -9,17 +9,26 @@ class SwellPedalInput
 {
 public:
     SwellPedalInput(AnalogControl *pedalInput):m_pedalInput(pedalInput){}
-    ~SwellPedalInput();
-    float updatePedalValue() const {
+    ~SwellPedalInput(){};
+    float updatePedalValue() {
         // Get the current value of the swell pedal input and normalize it to a range of 0.0 to 1.0
+        // Called once per audio callback to update the pedal value
         float rawValue = m_pedalInput->Process();
-        float m_pedalValue = (rawValue - m_adcMin) / (m_adcMax - m_adcMin);
+        float span = m_adcMax - m_adcMin;
+        if (span > 0.01f) { // Avoid division by zero and ensure a valid range
+            float normalizedValue = (rawValue - m_adcMin) / span;
+            m_pedalValue = (normalizedValue < 0.0f) ? 0.0f
+                           : (normalizedValue > 1.0f) ? 1.0f
+                                                      : normalizedValue;
+        } else {
+            m_pedalValue = 1.0f;
+        }
         return m_pedalValue;
     }
     float getPedalValue() const {
         return m_pedalValue;
     }
-    void callibratePedal(){
+    void calibratePedal(){
         // Callibrate the pedal input to get the min and max values
         float minValue = 1.0f;
         float maxValue = 0.0f;
@@ -41,6 +50,6 @@ private:
     float m_adcMin = 0.0f;
     float m_adcMax = 1.0f;
     float m_pedalValue = 0.0f;
-    DaisyPod *hw;
+    //DaisyPod *hw;
     AnalogControl *m_pedalInput;
 };

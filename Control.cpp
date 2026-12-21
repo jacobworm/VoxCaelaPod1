@@ -27,12 +27,12 @@ void Control::setParameter() {
             m_param = Q;
             break;        
         case Q:
-            m_param = F_RANGE;
-            break;
-        case F_RANGE:
             m_param = G_RANGE;
             break;
         case G_RANGE:
+            m_param = F_RANGE;
+            break;
+        case F_RANGE:
             m_param = Q_RANGE;
             break;
         
@@ -46,24 +46,24 @@ void Control::increaseParameterValue(){
     float newValue = currentValue;
 
     switch (m_param) {
+        case GAIN:
+            newValue += 0.1f; // Increase gain by 0.5 dB
+            break;
         case FREQ:
             newValue *= FREQ_INCREASE_FACTOR; // Increase frequency by the factor
             break;
         case Q:
             newValue += 0.1f; // Increase Q by 0.1
             break;
-        case GAIN:
-            newValue += 0.1f; // Increase gain by 0.5 dB
+        case G_RANGE:
+            newValue += 0.1f; // Increase gain range by 0.1 dB
             break;
         case F_RANGE:
             newValue += 0.1f; // Increase frequency range by 0.1 octaves
             break;
         case Q_RANGE:
             newValue += 0.1f; // Increase Q range by 0.1
-            break;
-        case G_RANGE:
-            newValue += 0.f; // Increase gain range by 0.5 dB
-            break;
+            break;    
     }
 
     m_filterLeft->setBandParameter(m_band, m_param, newValue);
@@ -74,23 +74,23 @@ void Control::decreaseParameterValue(){
     float newValue = currentValue;
 
     switch (m_param) {
+        case GAIN:
+            newValue -= 0.1f; // Decrease gain by 0.5 dB
+            break;
         case FREQ:
             newValue *= FREQ_DECREASE_FACTOR; // Decrease frequency by the factor
             break;
         case Q:
             newValue -= 0.1f; // Decrease Q by 0.1
             break;
-        case GAIN:
-            newValue -= 0.1f; // Decrease gain by 0.5 dB
+        case G_RANGE:
+            newValue -= 0.1f; // Decrease gain range by 0.5 dB
             break;
         case F_RANGE:
             newValue -= 0.1f; // Decrease frequency range by 0.1 octaves
             break;
         case Q_RANGE:
             newValue -= 0.1f; // Decrease Q range by 0.1
-            break;
-        case G_RANGE:
-            newValue -= 0.f; // Decrease gain range by 0.5 dB
             break;
     }
 
@@ -104,4 +104,41 @@ void Control::printParameters() const {
         m_hw->seed.PrintLine("Gain: %.2f dB, Freq: %.2f Hz, Q: %.2f, Gain Range: %.2f dB, Freq Range: %.2f octaves, Q Range: %.2f", 
             params.gain, params.freq, params.Q, params.g_range, params.f_range, params.q_range);
     }
+    const char* paramName;
+    switch (m_param) {
+        case GAIN:
+            paramName = "Gain";
+            break;
+        case FREQ:
+            paramName = "Frequency";
+            break;
+        case Q:            
+            paramName = "Q";
+            break;
+        case G_RANGE:
+            paramName = "Gain Range";
+            break;
+        case F_RANGE:
+            paramName = "Frequency Range";
+            break;
+        case Q_RANGE:
+            paramName = "Q Range";
+            break;
+        default:
+            paramName = "Unknown";
+            break;
+    }
+    const char* bandType = 
+    (m_band == 0) ? "Low pass" : 
+    (m_band == 1) ? "Low shelving" : 
+    (m_band == 2) ? "Peak 1" : 
+    (m_band == 3) ? "Peak 2" : 
+    (m_band == 4) ? "Peak 3" : 
+    (m_band == 5) ? "High shelving" : 
+    (m_band == 6) ? "High pass" : 
+    "Unknown";
+
+    m_hw->seed.PrintLine("Current Band: %d %s, Current Parameter: %s", m_band, bandType, paramName);
+    //m_hw->seed.PrintLine("Current Band: %d, Current Parameter: %d", m_band, static_cast<int>(m_param));
+    m_hw->seed.PrintLine("--------------------------------------------------");
 }
