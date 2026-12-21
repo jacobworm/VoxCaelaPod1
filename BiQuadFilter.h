@@ -143,8 +143,8 @@ class BiQuadFilter
             b_target[1] = -2.0 * A * ((A - 1.0) + (A + 1.0) * cos_w0);
             b_target[2] = A * ((A + 1.0) + (A - 1.0) * cos_w0 - 2.0 * sqrt(A) * alpha);
             a_target[0] = (A + 1.0) + (A - 1.0) * cos_w0 + 2.0 * sqrt(A) * alpha;
-            a_target[1] = -2.0 * ((A - 1.0) + (A + 1.0) * cos_w0);
-            a_target[2] = (A + 1.0) + (A - 1.0) * cos_w0 - 2.0 * sqrt(A) * alpha;
+            a_target[1] = -2.0 * ((A - 1.0) - (A + 1.0) * cos_w0);
+            a_target[2] = (A + 1.0) - (A - 1.0) * cos_w0 - 2.0 * sqrt(A) * alpha;
 
             float a_0_inv = 1/a_target[0]; // Store the inverse of a[0] for normalization
             // Normalize coefficients

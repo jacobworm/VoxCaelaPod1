@@ -1,4 +1,4 @@
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   33              		@ frame_needed = 0, uses_anonymous_args = 0
   34              		@ link register save eliminated.
   35              		.loc 1 23 23 is_stmt 0 view .LVU1
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 2
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 2
 
 
   36 0000 7047     		bx	lr
@@ -118,7 +118,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   56              		@ args = 0, pretend = 0, frame = 0
   57              		@ frame_needed = 0, uses_anonymous_args = 0
   58              	.LBB575:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 3
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 3
 
 
   59              	.LBB576:
@@ -178,7 +178,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   50:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 
   51:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****   /**
   52:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****    *  @brief Exception class thrown when class template function's
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 4
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 4
 
 
   53:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****    *  operator() is called with an empty target.
@@ -238,7 +238,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  107:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****     __get_functor_ptr,
  108:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****     __clone_functor,
  109:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****     __destroy_functor
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 5
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 5
 
 
  110:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****   };
@@ -298,7 +298,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  164:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 	// Destroying a location-invariant object may still require
  165:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 	// destruction.
  166:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 	static void
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 6
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 6
 
 
  167:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 	_M_destroy(_Any_data& __victim, true_type)
@@ -358,7 +358,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  221:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 	  static bool
  222:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 	  _M_not_empty_function(_Tp _Class::* __mp)
  223:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 	  { return __mp != nullptr; }
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 7
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 7
 
 
  224:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 
@@ -418,7 +418,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   15:../../libDaisy//src/hid/midi.h **** #include "sys/system.h"
   16:../../libDaisy//src/hid/midi.h **** 
   17:../../libDaisy//src/hid/midi.h **** namespace daisy
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 8
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 8
 
 
   18:../../libDaisy//src/hid/midi.h **** {
@@ -478,7 +478,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   72:../../libDaisy//src/hid/midi.h ****         uart_config.wordlength = UartHandler::Config::WordLength::BITS_8;
   73:../../libDaisy//src/hid/midi.h **** 
   74:../../libDaisy//src/hid/midi.h ****         //user settings
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 9
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 9
 
 
   75:../../libDaisy//src/hid/midi.h ****         uart_config.periph        = config.periph;
@@ -538,7 +538,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  129:../../libDaisy//src/hid/midi.h ****     {
  130:../../libDaisy//src/hid/midi.h ****         /** Read context as transport type */
  131:../../libDaisy//src/hid/midi.h ****         MidiUartTransport* transport
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 10
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 10
 
 
  132:../../libDaisy//src/hid/midi.h ****             = reinterpret_cast<MidiUartTransport*>(context);
@@ -598,7 +598,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  268:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****       _M_manager(_Any_data& __dest, const _Any_data& __source,
  269:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 		 _Manager_operation __op)
  270:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****       {
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 11
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 11
 
 
  271:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 	switch (__op)
@@ -658,7 +658,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  103              	.LBE581:
  104              	.LBE584:
  105              		.loc 3 303 11 view .LVU13
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 12
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 12
 
 
  106 0014 0144     		add	r1, r1, r0
@@ -718,7 +718,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   33:../../libDaisy//src/util/FIFO.h ****             while((readPtr != other.bufferIn_) && (bufferIn_ < bufferSize_))
   34:../../libDaisy//src/util/FIFO.h ****             {
   35:../../libDaisy//src/util/FIFO.h ****                 buffer_[bufferIn_++] = other.buffer_[readPtr++];
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 13
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 13
 
 
   36:../../libDaisy//src/util/FIFO.h ****                 if(readPtr >= other.bufferSize_)
@@ -778,7 +778,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   90:../../libDaisy//src/util/FIFO.h ****     {
   91:../../libDaisy//src/util/FIFO.h ****         if(IsEmpty())
   92:../../libDaisy//src/util/FIFO.h ****             // invalid, but better not pass a temporary T() object as a reference...
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 14
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 14
 
 
   93:../../libDaisy//src/util/FIFO.h ****             return buffer_[0];
@@ -838,7 +838,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  147:../../libDaisy//src/util/FIFO.h **** 
  148:../../libDaisy//src/util/FIFO.h ****     /** Returns the number of elements in the buffer that are equal to the provided value */
  149:../../libDaisy//src/util/FIFO.h ****     size_t CountEqualTo(const T& element)
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 15
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 15
 
 
  150:../../libDaisy//src/util/FIFO.h ****     {
@@ -898,7 +898,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  204:../../libDaisy//src/util/FIFO.h ****     {
  205:../../libDaisy//src/util/FIFO.h ****         if(idx >= GetNumElements())
  206:../../libDaisy//src/util/FIFO.h ****             return false;
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 16
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 16
 
 
  207:../../libDaisy//src/util/FIFO.h **** 
@@ -958,7 +958,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  261:../../libDaisy//src/util/FIFO.h ****             // invalid, but better not pass a temporary T() object as a reference...
  262:../../libDaisy//src/util/FIFO.h ****             return buffer_[0];
  263:../../libDaisy//src/util/FIFO.h **** 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 17
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 17
 
 
  264:../../libDaisy//src/util/FIFO.h ****         size_t index = bufferOut_ + idx;
@@ -1018,7 +1018,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
    8:../../libDaisy//src/hid/midi_parser.h **** 
    9:../../libDaisy//src/hid/midi_parser.h **** namespace daisy
   10:../../libDaisy//src/hid/midi_parser.h **** {
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 18
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 18
 
 
   11:../../libDaisy//src/hid/midi_parser.h **** /** @brief   Utility class for parsing raw byte streams into MIDI messages
@@ -1078,7 +1078,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   10:../../libDaisy//src/hid/led.h **** */
   11:../../libDaisy//src/hid/led.h **** 
   12:../../libDaisy//src/hid/led.h **** namespace daisy
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 19
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 19
 
 
   13:../../libDaisy//src/hid/led.h **** {
@@ -1138,7 +1138,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
    6:../../libDaisy//src/hid/switch.h **** #include "sys/system.h"
    7:../../libDaisy//src/hid/switch.h **** 
    8:../../libDaisy//src/hid/switch.h **** namespace daisy
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 20
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 20
 
 
    9:../../libDaisy//src/hid/switch.h **** {
@@ -1198,7 +1198,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
    8:../../libDaisy//src/hid/encoder.h **** namespace daisy
    9:../../libDaisy//src/hid/encoder.h **** {
   10:../../libDaisy//src/hid/encoder.h **** /** 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 21
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 21
 
 
   11:../../libDaisy//src/hid/encoder.h ****     @brief Generic Class for handling Quadrature Encoders \n 
@@ -1258,7 +1258,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
    8:../../libDaisy//src/dev/codec_ak4556.h **** namespace daisy
    9:../../libDaisy//src/dev/codec_ak4556.h **** {
   10:../../libDaisy//src/dev/codec_ak4556.h **** /** @brief Ak4556 Codec support 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 22
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 22
 
 
   11:../../libDaisy//src/dev/codec_ak4556.h ****  ** @author shensley
@@ -1318,7 +1318,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   38:../../libDaisy//src/sys/system.h ****             use_dcache  = true;
   39:../../libDaisy//src/sys/system.h ****             use_icache  = true;
   40:../../libDaisy//src/sys/system.h ****             skip_clocks = false;
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 23
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 23
 
 
   41:../../libDaisy//src/sys/system.h ****         }
@@ -1378,7 +1378,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   95:../../libDaisy//src/sys/system.h **** 
   96:../../libDaisy//src/sys/system.h ****     System() {}
   97:../../libDaisy//src/sys/system.h ****     ~System() {}
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 24
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 24
 
 
  228              		.loc 13 97 5 is_stmt 1 view .LVU52
@@ -1438,7 +1438,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
    1:../../libDaisy//src/per/adc.h **** #pragma once
    2:../../libDaisy//src/per/adc.h **** #ifndef DSY_ADC_H
    3:../../libDaisy//src/per/adc.h **** #define DSY_ADC_H /**< Macro */
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 25
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 25
 
 
    4:../../libDaisy//src/per/adc.h **** #include <stdint.h>
@@ -1498,7 +1498,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   58:../../libDaisy//src/per/adc.h ****      */
   59:../../libDaisy//src/per/adc.h ****     void InitSingle(Pin pin, ConversionSpeed speed = SPEED_8CYCLES_5);
   60:../../libDaisy//src/per/adc.h **** 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 26
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 26
 
 
   61:../../libDaisy//src/per/adc.h ****     /** 
@@ -1558,7 +1558,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  244              	.LBI612:
  245              		.file 16 "../../libDaisy//src/hid/audio.h"
    1:../../libDaisy//src/hid/audio.h **** #ifndef DSY_AUDIO_H
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 27
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 27
 
 
    2:../../libDaisy//src/hid/audio.h **** #define DSY_AUDIO_H /**< & */
@@ -1618,7 +1618,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   56:../../libDaisy//src/hid/audio.h **** 
   57:../../libDaisy//src/hid/audio.h ****     /** Non-Interleaving output buffer
   58:../../libDaisy//src/hid/audio.h ****      * Arranged by float[chn][sample] 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 28
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 28
 
 
   59:../../libDaisy//src/hid/audio.h ****      */
@@ -1678,7 +1678,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
    2:SwellPedalInput.h **** #include "daisy_pod.h"
    3:SwellPedalInput.h **** #include "daisysp.h"
    4:SwellPedalInput.h **** 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 29
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 29
 
 
    5:SwellPedalInput.h **** using namespace daisy;
@@ -1738,7 +1738,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  307              		.syntax unified
  308              		.thumb
  309              		.thumb_func
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 30
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 30
 
 
  311              	_Z13AudioCallbackPKPKfPPfj:
@@ -1798,7 +1798,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  340              	.LVL8:
   31:VoxCaelaPod1.cpp **** 	hw.ProcessAnalogControls();
  341              		.loc 18 31 1 view .LVU72
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 31
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 31
 
 
  342 000a 0F46     		mov	r7, r1
@@ -1858,7 +1858,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  388 0042 40D4     		bmi	.L18
   21:SwellPedalInput.h ****                            : (normalizedValue > 1.0f) ? 1.0f
  389              		.loc 17 21 55 view .LVU90
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 32
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 32
 
 
  390 0044 F7EE007A 		vmov.f32	s15, #1.0e+0
@@ -1918,7 +1918,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  435 007a 1948     		ldr	r0, .L24+20
  436 007c FFF7FEFF 		bl	_ZN11SwellFilter15setPedalControlEf
  437              	.LVL22:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 33
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 33
 
 
   36:VoxCaelaPod1.cpp **** 
@@ -1978,7 +1978,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  484              		.loc 18 40 13 discriminator 2 view .LVU126
  485 00bc 85ED000A 		vstr.32	s0, [r5]
   37:VoxCaelaPod1.cpp **** 	{
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 34
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 34
 
 
  486              		.loc 18 37 2 is_stmt 1 discriminator 2 view .LVU127
@@ -2038,7 +2038,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  533              	.LFB5269:
   46:VoxCaelaPod1.cpp **** 
   47:VoxCaelaPod1.cpp **** int main(void)
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 35
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 35
 
 
   48:VoxCaelaPod1.cpp **** 
@@ -2098,7 +2098,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  579              	.LVL35:
   55:VoxCaelaPod1.cpp **** 	LEDcolors[5].Init(Color::PresetColor::CYAN);
  580              		.loc 18 55 2 is_stmt 1 view .LVU147
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 36
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 36
 
 
  581              		.loc 18 55 19 is_stmt 0 view .LVU148
@@ -2158,7 +2158,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   46:../../libDaisy//src/daisy_seed.h ****     Wait some ms before going on.
   47:../../libDaisy//src/daisy_seed.h ****     \param del Delay time in ms.
   48:../../libDaisy//src/daisy_seed.h ****     */
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 37
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 37
 
 
   49:../../libDaisy//src/daisy_seed.h ****     void DelayMs(size_t del);
@@ -2218,7 +2218,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  103:../../libDaisy//src/daisy_seed.h ****      *  with an SAI2 configuration
  104:../../libDaisy//src/daisy_seed.h ****      */
  105:../../libDaisy//src/daisy_seed.h ****     const SaiHandle& AudioSaiHandle() const;
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 38
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 38
 
 
  106:../../libDaisy//src/daisy_seed.h **** 
@@ -2278,7 +2278,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   63:VoxCaelaPod1.cpp **** 	
   64:VoxCaelaPod1.cpp **** 
   65:VoxCaelaPod1.cpp **** 	// Potentiometer control,
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 39
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 39
 
 
   66:VoxCaelaPod1.cpp **** 	//From example knob.cpp
@@ -2338,7 +2338,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   39:../../libDaisy//src/per/gpio.h ****      * disabled by hardware. 
   40:../../libDaisy//src/per/gpio.h ****      */
   41:../../libDaisy//src/per/gpio.h ****     enum class Pull
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 40
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 40
 
 
   42:../../libDaisy//src/per/gpio.h ****     {
@@ -2398,7 +2398,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   13:../../libDaisy//src/daisy_core.h **** #define FORCE_INLINE inline __attribute__((always_inline)) /**< & */
   14:../../libDaisy//src/daisy_core.h **** #else
   15:../../libDaisy//src/daisy_core.h **** #error unknown compiler
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 41
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 41
 
 
   16:../../libDaisy//src/daisy_core.h **** #endif
@@ -2458,7 +2458,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   70:../../libDaisy//src/daisy_core.h **** {
   71:../../libDaisy//src/daisy_core.h ****     return (x * x) * x;
   72:../../libDaisy//src/daisy_core.h **** }
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 42
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 42
 
 
   73:../../libDaisy//src/daisy_core.h **** 
@@ -2518,7 +2518,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  127:../../libDaisy//src/daisy_core.h **** */
  128:../../libDaisy//src/daisy_core.h **** FORCE_INLINE int16_t f2s16(float x)
  129:../../libDaisy//src/daisy_core.h **** {
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 43
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 43
 
 
  130:../../libDaisy//src/daisy_core.h ****     x = x <= FBIPMIN ? FBIPMIN : x;
@@ -2578,7 +2578,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  184:../../libDaisy//src/daisy_core.h ****     PORTH, /**< Port H */
  185:../../libDaisy//src/daisy_core.h ****     PORTI, /**< Port I */
  186:../../libDaisy//src/daisy_core.h ****     PORTJ, /**< Port J */
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 44
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 44
 
 
  187:../../libDaisy//src/daisy_core.h ****     PORTK, /**< Port K */
@@ -2638,7 +2638,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  680              	.L27:
  681              	.LBB711:
  682              	.LBI711:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 45
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 45
 
 
  683              		.loc 19 74 5 view .LVU178
@@ -2698,7 +2698,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  731              	.LVL48:
   69:../../libDaisy//src/per/gpio.h ****         {
  732              		.loc 19 69 73 view .LVU189
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 46
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 46
 
 
  733              	.LBE720:
@@ -2758,7 +2758,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  775              		.loc 18 77 18 is_stmt 0 discriminator 2 view .LVU202
  776 00ce 0423     		movs	r3, #4
  777 00d0 0322     		movs	r2, #3
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 47
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 47
 
 
  778 00d2 7A48     		ldr	r0, .L95+48
@@ -2818,7 +2818,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  826 012e 0146     		mov	r1, r0
  827 0130 5E48     		ldr	r0, .L95+32
  828 0132 0191     		str	r1, [sp, #4]
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 48
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 48
 
 
  829 0134 FFF7FEFF 		bl	_ZN5daisy8DaisyPod17AudioCallbackRateEv
@@ -2878,7 +2878,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   27:../../libDaisy//src/hid/encoder.h ****     /** Called at update_rate to debounce and handle timing for the switch.
   28:../../libDaisy//src/hid/encoder.h ****      * In order for events not to be missed, its important that the Edge/Pressed checks be made at 
   29:../../libDaisy//src/hid/encoder.h ****      */
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 49
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 49
 
 
   30:../../libDaisy//src/hid/encoder.h ****     void Debounce();
@@ -2938,7 +2938,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   53:../../libDaisy//src/hid/switch.h ****        \param update_rate Left for backwards compatibility until next breaking change.
   54:../../libDaisy//src/hid/switch.h ****     */
   55:../../libDaisy//src/hid/switch.h ****     void Init(Pin pin, float update_rate = 0.f);
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 50
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 50
 
 
   56:../../libDaisy//src/hid/switch.h **** 
@@ -2998,7 +2998,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  922              	.LBB731:
  923              	.LBI731:
   66:../../libDaisy//src/hid/switch.h **** 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 51
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 51
 
 
   67:../../libDaisy//src/hid/switch.h ****     /** \return true if the button was just released */
@@ -3058,7 +3058,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
    5:Control.h     **** 
    6:Control.h     **** using namespace daisy;
    7:Control.h     **** 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 52
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 52
 
 
    8:Control.h     **** class Control
@@ -3118,7 +3118,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  983 01c6 93E80700 		ldm	r3, {r0, r1, r2}
  984 01ca 85E80700 		stm	r5, {r0, r1, r2}
  985              		.loc 18 141 29 view .LVU257
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 53
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 53
 
 
  986 01ce 2946     		mov	r1, r5
@@ -3178,7 +3178,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1005              	.LBE743:
  1006              	.LBE742:
  146:VoxCaelaPod1.cpp **** 		switch (m_band){
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 54
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 54
 
 
  1007              		.loc 18 146 3 is_stmt 1 view .LVU265
@@ -3238,7 +3238,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1052              		.loc 22 28 5 is_stmt 1 view .LVU277
  1053              		.loc 22 28 5 is_stmt 0 view .LVU278
  1054              	.LBE745:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 55
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 55
 
 
  127:VoxCaelaPod1.cpp ****         case FREQ:
@@ -3298,7 +3298,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1079 021a 224B     		ldr	r3, .L95+24
  1080              	.L91:
  1081 021c 93E80700 		ldm	r3, {r0, r1, r2}
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 56
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 56
 
 
  1082 0220 85E80700 		stm	r5, {r0, r1, r2}
@@ -3358,7 +3358,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1123 024c 144B     		ldr	r3, .L95+20
  1124 024e E5E7     		b	.L91
  1125              	.L58:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 57
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 57
 
 
  153:VoxCaelaPod1.cpp **** 			hw.led1.SetColor(LEDcolors[2]); // Set LED1 to BLUE for Band 2
@@ -3418,7 +3418,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1167              	.L56:
  159:VoxCaelaPod1.cpp **** 			hw.led1.SetColor(LEDcolors[4]); // Set LED1 to PURPLE for Band 4
  1168              		.loc 18 159 4 view .LVU326
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 58
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 58
 
 
  160:VoxCaelaPod1.cpp **** 			break;
@@ -3478,7 +3478,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1215 02ec 407C0A00 		.word	687168
  1216 02f0 00000000 		.word	0
  1217              	.LVL83:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 59
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 59
 
 
  1218              	.L32:
@@ -3538,7 +3538,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1265 0314 3FF44AAF 		beq	.L64
  1266              	.L38:
   49:VoxCaelaPod1.cpp **** 	LEDcolors[0].Init(Color::PresetColor::RED);
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 60
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 60
 
 
  1267              		.loc 18 49 1 view .LVU351
@@ -3598,7 +3598,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1299              	.LVL90:
  1300              		.loc 17 43 13 is_stmt 1 view .LVU362
  1301              		.loc 17 43 26 is_stmt 0 view .LVU363
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 61
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 61
 
 
  1302 0346 FFF7FEFF 		bl	_ZN5daisy6System5DelayEm
@@ -3658,7 +3658,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  113:VoxCaelaPod1.cpp **** 		}
  1343              		.loc 18 113 24 is_stmt 0 view .LVU380
  1344 036e 0848     		ldr	r0, .L97
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 62
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 62
 
 
  1345 0370 FFF7FEFF 		bl	_ZN7Control12setParameterEv
@@ -3718,7 +3718,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1394              	_GLOBAL__sub_I_counter:
  1395              	.LFB5867:
  175:VoxCaelaPod1.cpp **** 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 63
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 63
 
 
  176:VoxCaelaPod1.cpp **** 		//wait 1 ms
@@ -3778,7 +3778,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1440 0012 43F8086C 		str	r6, [r3, #-8]	@ float
  1441 0016 43F8046C 		str	r6, [r3, #-4]	@ float
  1442              	.LVL103:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 64
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 64
 
 
   26:../../libDaisy//src/util/color.h ****     Color(float r, float g, float b) : red_(r), green_(g), blue_(b) {}
@@ -3838,7 +3838,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   33:../../libDaisy//src/per/qspi.h ****   public:
   34:../../libDaisy//src/per/qspi.h ****     enum Result
   35:../../libDaisy//src/per/qspi.h ****     {
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 65
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 65
 
 
   36:../../libDaisy//src/per/qspi.h ****         OK = 0,
@@ -3898,7 +3898,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   90:../../libDaisy//src/per/qspi.h ****             Pin ncs; /**< & */
   91:../../libDaisy//src/per/qspi.h ****         } pin_config;
   92:../../libDaisy//src/per/qspi.h **** 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 66
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 66
 
 
   93:../../libDaisy//src/per/qspi.h ****         Device device;
@@ -3958,7 +3958,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  147:../../libDaisy//src/per/qspi.h ****         TODO: Document the size of this function.
  148:../../libDaisy//src/per/qspi.h ****         \param address Address of sector to erase
  149:../../libDaisy//src/per/qspi.h ****         \return Result::OK or Result::ERR
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 67
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 67
 
 
  150:../../libDaisy//src/per/qspi.h ****         */
@@ -4018,7 +4018,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1492              		.loc 23 84 9 view .LVU412
  1493              	.LBB995:
  1494              	.LBI995:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 68
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 68
 
 
  1495              		.loc 20 204 15 view .LVU413
@@ -4078,7 +4078,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
    8:../../libDaisy//src/per/dac.h **** {
    9:../../libDaisy//src/per/dac.h **** /** @brief DAC handle for Built-in DAC Peripheral 
   10:../../libDaisy//src/per/dac.h ****  *  @ingroup per_analog
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 69
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 69
 
 
   11:../../libDaisy//src/per/dac.h ****  ** 
@@ -4138,7 +4138,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   65:../../libDaisy//src/per/dac.h ****         ENABLED,
   66:../../libDaisy//src/per/dac.h ****         DISABLED,
   67:../../libDaisy//src/per/dac.h ****     };
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 70
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 70
 
 
   68:../../libDaisy//src/per/dac.h **** 
@@ -4198,7 +4198,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1571              		.loc 19 68 9 view .LVU438
  1572              	.LBB1026:
  1573              	.LBB1027:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 71
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 71
 
 
  1574              	.LBB1028:
@@ -4258,7 +4258,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   10:../../libDaisy//src/per/sai.h **** /**
   11:../../libDaisy//src/per/sai.h ****  * Support for I2S Audio Protocol with different bit-depth, samplerate options
   12:../../libDaisy//src/per/sai.h ****  * Allows for master or slave, as well as freedom of selecting direction,
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 72
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 72
 
 
   13:../../libDaisy//src/per/sai.h ****  * and other behavior for each peripheral, and block.
@@ -4318,7 +4318,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   67:../../libDaisy//src/per/sai.h ****         /** Bit Depth that the hardware expects to be transferred to/from the device. */
   68:../../libDaisy//src/per/sai.h ****         enum class BitDepth
   69:../../libDaisy//src/per/sai.h ****         {
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 73
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 73
 
 
   70:../../libDaisy//src/per/sai.h ****             SAI_16BIT,
@@ -4378,7 +4378,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1626              		.loc 9 33 5 view .LVU451
  1627              	.LBB1076:
  1628              	.LBB1077:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 74
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 74
 
 
  1629              	.LBI1077:
@@ -4438,7 +4438,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1678 003a A362     		str	r3, [r4, #40]
  1679 003c E363     		str	r3, [r4, #60]
  1680 003e A365     		str	r3, [r4, #88]
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 75
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 75
 
 
  1681 0040 C4F88430 		str	r3, [r4, #132]
@@ -4498,7 +4498,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1732              	.LBE1061:
  1733              	.LBB1062:
  1734              	.LBB1035:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 76
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 76
 
 
  1735              	.LBB1033:
@@ -4558,7 +4558,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1787              	.LBB1126:
  1788              	.LBI1095:
  1789              		.loc 19 74 5 is_stmt 1 view .LVU468
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 77
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 77
 
 
  1790              	.LBB1107:
@@ -4618,7 +4618,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1841              	.LBB1116:
  1842 0064 C4F8C050 		str	r5, [r4, #192]
  1843              	.LVL106:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 78
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 78
 
 
   69:../../libDaisy//src/per/gpio.h ****         {
@@ -4678,7 +4678,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  1890              	.LBB1222:
  1891              	.LBB1223:
  1892              	.LBI1223:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 79
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 79
 
 
  1893              		.loc 19 74 5 view .LVU488
@@ -4738,7 +4738,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   69:../../libDaisy//src/per/gpio.h ****         {
  1945              		.loc 19 69 73 view .LVU494
  1946 006e C4E90B55 		strd	r5, r5, [r4, #44]
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 80
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 80
 
 
  1947              	.LBE1016:
@@ -4798,7 +4798,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2001              	.LBE1102:
  2002              	.LBE1104:
  2003              	.LBE1106:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 81
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 81
 
 
  2004              	.LBE1109:
@@ -4858,7 +4858,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2058              	.LBE1334:
  2059              	.LBB1335:
  2060              	.LBB1215:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 82
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 82
 
 
  2061              	.LBB1212:
@@ -4918,7 +4918,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2113              	.LBE1237:
  2114              	.LBE1239:
  2115              	.LBE1337:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 83
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 83
 
 
  2116              	.LBB1338:
@@ -4978,7 +4978,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2170              	.LBB1366:
  2171 00ac C4E98C35 		strd	r3, r5, [r4, #560]
  2172              	.LBE1366:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 84
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 84
 
 
  2173              	.LBE1365:
@@ -5038,7 +5038,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2224              	.LBI1246:
   68:../../libDaisy//src/per/gpio.h ****         : pin(), mode(Mode::INPUT), pull(Pull::NOPULL), speed(Speed::LOW)
  2225              		.loc 19 68 9 view .LVU503
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 85
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 85
 
 
  2226              	.LBB1265:
@@ -5098,7 +5098,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2276              	.LBB1315:
  2277              	.LBB1313:
  2278              	.LBB1312:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 86
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 86
 
 
  2279              	.LBI1312:
@@ -5158,7 +5158,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   68:../../libDaisy//src/per/gpio.h ****         : pin(), mode(Mode::INPUT), pull(Pull::NOPULL), speed(Speed::LOW)
  2329              		.loc 19 68 9 view .LVU524
  2330              	.LBB1370:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 87
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 87
 
 
  2331              	.LBB1368:
@@ -5218,7 +5218,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   69:../../libDaisy//src/per/gpio.h ****         {
  2382              		.loc 19 69 73 is_stmt 0 view .LVU533
  2383 00b8 C4E96155 		strd	r5, r5, [r4, #388]
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 88
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 88
 
 
  2384              	.LBE1262:
@@ -5278,7 +5278,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2438              	.LBB1404:
  2439              	.LBB1379:
  2440              	.LBB1377:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 89
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 89
 
 
  2441              	.LBB1375:
@@ -5338,7 +5338,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
    5:../../libDaisy//src/per/uart.h **** 
    6:../../libDaisy//src/per/uart.h **** #pragma once
    7:../../libDaisy//src/per/uart.h **** #ifndef DSY_UART_H
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 90
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 90
 
 
    8:../../libDaisy//src/per/uart.h **** #define DSY_UART_H /**< macro */
@@ -5398,7 +5398,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
   62:../../libDaisy//src/per/uart.h ****             TX,
   63:../../libDaisy//src/per/uart.h ****             TX_RX,
   64:../../libDaisy//src/per/uart.h ****         };
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 91
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 91
 
 
   65:../../libDaisy//src/per/uart.h **** 
@@ -5458,7 +5458,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2507              		.loc 18 14 17 view .LVU542
  2508 00da 2A49     		ldr	r1, .L103+20
  2509              	.LBB1421:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 92
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 92
 
 
  2510              	.LBB1417:
@@ -5518,7 +5518,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2554              	.LBE1173:
  2555              	.LBB1174:
  2556              	.LBB1149:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 93
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 93
 
 
  2557              	.LBB1148:
@@ -5578,7 +5578,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  318:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****       template<typename _Cond, typename _Tp>
  319:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 	using _Requires = typename enable_if<_Cond::value, _Tp>::type;
  320:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h **** 
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 94
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 94
 
 
  321:/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/bits/std_function.h ****     public:
@@ -5638,7 +5638,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2634              	.LBB1415:
  2635              	.LBB1193:
  2636              	.LBB1189:
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 95
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 95
 
 
  2637              	.LBB1186:
@@ -5698,7 +5698,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2682              		.loc 18 26 15 view .LVU567
  2683 0138 174C     		ldr	r4, .L103+40
   18:VoxCaelaPod1.cpp **** static Control control(&swellFilterL, &swellFilterR, &hw);
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 96
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 96
 
 
  2684              		.loc 18 18 57 view .LVU568
@@ -5758,7 +5758,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2729              	.LBE1430:
  2730              	.LBE1432:
   27:VoxCaelaPod1.cpp **** SwellPedalInput swellPedalInput(&SwellPedal);
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 97
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 97
 
 
  2731              		.loc 18 27 17 view .LVU578
@@ -5818,7 +5818,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2784              		.global	SwellPedal
  2785              		.global	counter
  2786              		.section	.bss.SwellPedal,"aw",%nobits
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 98
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 98
 
 
  2787              		.align	2
@@ -5878,7 +5878,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2829              		.set	.LANCHOR10,. + 0
  2832              	counter:
  2833 0000 00000000 		.space	4
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 99
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 99
 
 
  2834              		.section	.bss.swellPedalInput,"aw",%nobits
@@ -5938,7 +5938,7 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2895              		.file 48 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cstdarg"
  2896              		.file 49 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cstdio"
  2897              		.file 50 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cstring"
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 100
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 100
 
 
  2898              		.file 51 "/Library/DaisyToolchain/0.2.0/arm/arm-none-eabi/include/c++/10.3.1/cstddef"
@@ -5975,67 +5975,67 @@ ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 1
  2929              		.file 82 "BiQuadFilter.h"
  2930              		.file 83 "SwellFilter.h"
  2931              		.file 84 "<built-in>"
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 101
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 101
 
 
 DEFINED SYMBOLS
                             *ABS*:0000000000000000 VoxCaelaPod1.cpp
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:19     .text._ZN5daisy13AnalogControlD2Ev:0000000000000000 $t
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:26     .text._ZN5daisy13AnalogControlD2Ev:0000000000000000 _ZN5daisy13AnalogControlD2Ev
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:26     .text._ZN5daisy13AnalogControlD2Ev:0000000000000000 _ZN5daisy13AnalogControlD1Ev
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:43     .text._ZN5daisy8DaisyPodD2Ev:0000000000000000 $t
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:50     .text._ZN5daisy8DaisyPodD2Ev:0000000000000000 _ZN5daisy8DaisyPodD2Ev
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:50     .text._ZN5daisy8DaisyPodD2Ev:0000000000000000 _ZN5daisy8DaisyPodD1Ev
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:260    .text._ZN15SwellPedalInputD2Ev:0000000000000000 $t
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:267    .text._ZN15SwellPedalInputD2Ev:0000000000000000 _ZN15SwellPedalInputD2Ev
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:267    .text._ZN15SwellPedalInputD2Ev:0000000000000000 _ZN15SwellPedalInputD1Ev
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:284    .text.__tcf_0:0000000000000000 $t
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:290    .text.__tcf_0:0000000000000000 __tcf_0
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:304    .text._Z13AudioCallbackPKPKfPPfj:0000000000000000 $t
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:311    .text._Z13AudioCallbackPKPKfPPfj:0000000000000000 _Z13AudioCallbackPKPKfPPfj
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:510    .text._Z13AudioCallbackPKPKfPPfj:00000000000000cc $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2811   .bss._ZL2hw:0000000000000000 _ZL2hw
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:525    .text.startup.main:0000000000000000 $t
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:532    .text.startup.main:0000000000000000 main
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:970    .text.startup.main:00000000000001be $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:976    .text.startup.main:00000000000001c4 $t
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:1013   .text.startup.main:00000000000001e2 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:1191   .text.startup.main:000000000000028c $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:1225   .text.startup.main:00000000000002f4 $t
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:1383   .text.startup.main:0000000000000390 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:1388   .text.startup._GLOBAL__sub_I_counter:0000000000000000 $t
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:1394   .text.startup._GLOBAL__sub_I_counter:0000000000000000 _GLOBAL__sub_I_counter
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2758   .text.startup._GLOBAL__sub_I_counter:0000000000000170 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2780   .init_array:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2846   .data.swellPedalValue:0000000000000000 swellPedalValue
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2839   .bss.swellPedalInput:0000000000000000 swellPedalInput
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2791   .bss.SwellPedal:0000000000000000 SwellPedal
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2832   .bss.counter:0000000000000000 counter
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2787   .bss.SwellPedal:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2794   .bss._ZL12swellFilterL:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2798   .bss._ZL12swellFilterL:0000000000000000 _ZL12swellFilterL
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2801   .bss._ZL12swellFilterR:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2805   .bss._ZL12swellFilterR:0000000000000000 _ZL12swellFilterR
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2808   .bss._ZL2hw:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2814   .bss._ZL7control:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2818   .bss._ZL7control:0000000000000000 _ZL7control
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2821   .bss._ZL9LEDcolors:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2825   .bss._ZL9LEDcolors:0000000000000000 _ZL9LEDcolors
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2828   .bss.counter:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2835   .bss.swellPedalInput:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2842   .data.swellPedalValue:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2849   .rodata._ZN5daisy4seedL3D15E:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2853   .rodata._ZN5daisy4seedL3D15E:0000000000000000 _ZN5daisy4seedL3D15E
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2857   .rodata._ZN5daisy4seedL3D16E:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2861   .rodata._ZN5daisy4seedL3D16E:0000000000000000 _ZN5daisy4seedL3D16E
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2865   .rodata._ZN5daisy4seedL3D21E:0000000000000000 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:2869   .rodata._ZN5daisy4seedL3D21E:0000000000000000 _ZN5daisy4seedL3D21E
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:1020   .text.startup.main:00000000000001e9 $d
-/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s:1020   .text.startup.main:00000000000001ea $t
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:19     .text._ZN5daisy13AnalogControlD2Ev:0000000000000000 $t
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:26     .text._ZN5daisy13AnalogControlD2Ev:0000000000000000 _ZN5daisy13AnalogControlD2Ev
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:26     .text._ZN5daisy13AnalogControlD2Ev:0000000000000000 _ZN5daisy13AnalogControlD1Ev
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:43     .text._ZN5daisy8DaisyPodD2Ev:0000000000000000 $t
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:50     .text._ZN5daisy8DaisyPodD2Ev:0000000000000000 _ZN5daisy8DaisyPodD2Ev
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:50     .text._ZN5daisy8DaisyPodD2Ev:0000000000000000 _ZN5daisy8DaisyPodD1Ev
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:260    .text._ZN15SwellPedalInputD2Ev:0000000000000000 $t
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:267    .text._ZN15SwellPedalInputD2Ev:0000000000000000 _ZN15SwellPedalInputD2Ev
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:267    .text._ZN15SwellPedalInputD2Ev:0000000000000000 _ZN15SwellPedalInputD1Ev
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:284    .text.__tcf_0:0000000000000000 $t
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:290    .text.__tcf_0:0000000000000000 __tcf_0
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:304    .text._Z13AudioCallbackPKPKfPPfj:0000000000000000 $t
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:311    .text._Z13AudioCallbackPKPKfPPfj:0000000000000000 _Z13AudioCallbackPKPKfPPfj
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:510    .text._Z13AudioCallbackPKPKfPPfj:00000000000000cc $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2811   .bss._ZL2hw:0000000000000000 _ZL2hw
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:525    .text.startup.main:0000000000000000 $t
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:532    .text.startup.main:0000000000000000 main
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:970    .text.startup.main:00000000000001be $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:976    .text.startup.main:00000000000001c4 $t
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:1013   .text.startup.main:00000000000001e2 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:1191   .text.startup.main:000000000000028c $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:1225   .text.startup.main:00000000000002f4 $t
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:1383   .text.startup.main:0000000000000390 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:1388   .text.startup._GLOBAL__sub_I_counter:0000000000000000 $t
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:1394   .text.startup._GLOBAL__sub_I_counter:0000000000000000 _GLOBAL__sub_I_counter
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2758   .text.startup._GLOBAL__sub_I_counter:0000000000000170 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2780   .init_array:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2846   .data.swellPedalValue:0000000000000000 swellPedalValue
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2839   .bss.swellPedalInput:0000000000000000 swellPedalInput
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2791   .bss.SwellPedal:0000000000000000 SwellPedal
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2832   .bss.counter:0000000000000000 counter
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2787   .bss.SwellPedal:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2794   .bss._ZL12swellFilterL:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2798   .bss._ZL12swellFilterL:0000000000000000 _ZL12swellFilterL
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2801   .bss._ZL12swellFilterR:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2805   .bss._ZL12swellFilterR:0000000000000000 _ZL12swellFilterR
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2808   .bss._ZL2hw:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2814   .bss._ZL7control:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2818   .bss._ZL7control:0000000000000000 _ZL7control
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2821   .bss._ZL9LEDcolors:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2825   .bss._ZL9LEDcolors:0000000000000000 _ZL9LEDcolors
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2828   .bss.counter:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2835   .bss.swellPedalInput:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2842   .data.swellPedalValue:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2849   .rodata._ZN5daisy4seedL3D15E:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2853   .rodata._ZN5daisy4seedL3D15E:0000000000000000 _ZN5daisy4seedL3D15E
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2857   .rodata._ZN5daisy4seedL3D16E:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2861   .rodata._ZN5daisy4seedL3D16E:0000000000000000 _ZN5daisy4seedL3D16E
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2865   .rodata._ZN5daisy4seedL3D21E:0000000000000000 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:2869   .rodata._ZN5daisy4seedL3D21E:0000000000000000 _ZN5daisy4seedL3D21E
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:1020   .text.startup.main:00000000000001e9 $d
+/var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s:1020   .text.startup.main:00000000000001ea $t
                            .group:0000000000000000 _ZN5daisy13AnalogControlD5Ev
                            .group:0000000000000000 _ZN5daisy8DaisyPodD5Ev
                            .group:0000000000000000 _ZN15SwellPedalInputD5Ev
-ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//ccUhXE92.s 			page 102
+ARM GAS  /var/folders/5f/72p4brfx5932kssh4q_5ly0m0000gn/T//cc4ZQQeD.s 			page 102
 
 
 
