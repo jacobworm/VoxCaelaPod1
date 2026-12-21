@@ -1,5 +1,7 @@
 #include "SwellFilter.h"
 
+
+
 SwellFilter::SwellFilter(float sampleRate)
 {
     sampleRate_ = sampleRate;
@@ -12,8 +14,31 @@ void SwellFilter::Init(float sampleRate)
     sampleRate_ = sampleRate;
     for (int i = 0; i < Num_Bands; i++)
     {
-        m_BiquadFilter[i].Init(sampleRate_);
+        if (i==0){
+            m_BiquadFilter[i].Init(sampleRate_,HIGHPASS);
+        } 
+           
+        else if (i==1){
+            m_BiquadFilter[i].Init(sampleRate_,LOWSHELF);    
+        }
+        else if (i==(Num_Bands-2)){
+            m_BiquadFilter[i].Init(sampleRate_,HIGHSHELF);
+        }            
+        else if (i==(Num_Bands-1)){
+            m_BiquadFilter[i].Init(sampleRate,LOWPASS);
+        }            
+        else {
+            m_BiquadFilter[i].Init(sampleRate,PEAK);
+        }
     }
+    for (int i = 0; i < Num_Bands; i++){
+        setBiquadParameter(i);
+    }
+    
+    // for (int i = 0; i < Num_Bands; i++)
+    // {
+    //     updateFilterCoefficients(i);
+    // }
 }
 float SwellFilter::Process(float input)
 {
@@ -94,10 +119,11 @@ void SwellFilter::setBandParameter(int band, BiquadParameter param, float value)
                     }
                     break;
             }
-            if (update) {
-                updateFilterCoefficients(band);
-                update = false; // Reset update flag
-            }
+            setBiquadParameter(band);
+            // if (update) {
+            //     updateFilterCoefficients(band);
+            //     update = false; // Reset update flag
+            // }
         }
     }
             
@@ -122,9 +148,15 @@ void SwellFilter::setPedalControl(float value) {
         for (int i = 0; i < Num_Bands; i++) { // Update filter coefficients for all bands affected by pedal control
             if(m_SwellFilterParams[i].f_range != 0.0f || m_SwellFilterParams[i].q_range != 0.0f || m_SwellFilterParams[i].g_range != 0.0f)
             {
-                updateFilterCoefficients(i);
+                setBiquadParameter(i);
             }
         }
+        // for (int i = 0; i < Num_Bands; i++) { // Update filter coefficients for all bands affected by pedal control
+        //     if(m_SwellFilterParams[i].f_range != 0.0f || m_SwellFilterParams[i].q_range != 0.0f || m_SwellFilterParams[i].g_range != 0.0f)
+        //     {
+        //         updateFilterCoefficients(i);
+        //     }
+        // }
     }
 }
 
@@ -132,6 +164,18 @@ float SwellFilter::getPedalControl() {
     return pedalControl_;
 }
 
+void SwellFilter::setBiquadParameter(int band){ // Sets parameters for Biquads including pedalControl modulation
+    SwellFilterParams swellTempParam = m_SwellFilterParams[band];
+
+    swellTempParam.freq = swellTempParam.freq*pow(2.0f, swellTempParam.f_range*(1.0f - pedalControl_)); // range value is in octaves.
+    swellTempParam.Q += swellTempParam.q_range*(1.0f - pedalControl_);
+    swellTempParam.gain += swellTempParam.g_range*(1.0f - pedalControl_); //swellTempParam modulated with pedalcontrol.
+
+    validateFilterParameters(swellTempParam); // Limits parameters that are pushed out of bounds by pedal control modulation.
+
+    m_BiquadFilter[band].setBiquadParams(swellTempParam.gain,swellTempParam.freq,swellTempParam.Q);
+}
+/*
 void SwellFilter::updateFilterCoefficients(int band) { //Convention: pedalControl_ = 0.0f -> full effect of swellrange, pedalControl_ = 1.0f -> no effect of swellrange.
     SwellFilterParams swellTempParam = m_SwellFilterParams[band];
     swellTempParam.freq = swellTempParam.freq*pow(2.0f, swellTempParam.f_range*(1.0f - pedalControl_)); // range value is in octaves.
@@ -168,6 +212,7 @@ void SwellFilter::updateFilterCoefficients(int band) { //Convention: pedalContro
             swellTempParam.gain);
     }
 }
+*/
 float SwellFilter::getBandParameter(int band, BiquadParameter param) {
     if (band >= 0 && band < Num_Bands) {
         switch (param) {

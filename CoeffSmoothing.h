@@ -1,19 +1,20 @@
 #pragma once
 #include <math.h>
 
+// Smoothing class. For smoothing of data every sample, calcRate == sampleRate. Othewise, caldRate is the rate at which the smoothing is applied. For example, if smoothing every 16 samples, set calcRate = fs/16.
 class CoeffSmoothing
 {
     public:
-        CoeffSmoothing() : sampleRate_(48000.0f), tau_(0.2f) {
+        CoeffSmoothing() : calcRate_(48000.0f), tau_(0.02f) {
             setTau(tau_);
         };
-        CoeffSmoothing(float sampleRate): sampleRate_(sampleRate), tau_(0.2f), prevOutput_(0.0f) {
+        CoeffSmoothing(float calcRate): calcRate_(calcRate), tau_(0.02f), prevOutput_(0.0f) {
             setTau(tau_);
         };
         ~CoeffSmoothing(){};
-        void Init(float sampleRate){
-            sampleRate_ = sampleRate;
-            tau_ = 0.2f; // Default time constant
+        void Init(float calcRate){
+            calcRate_ = calcRate;
+            tau_ = 0.02f; // Default time constant
             setTau(tau_);
             prevOutput_ = 0.0f; // Initialize previous output
         };
@@ -24,10 +25,10 @@ class CoeffSmoothing
         };
         void setTau(float tau){
             tau_ = tau;
-            smoothingFactor_ = 1.0f - exp(-1.0f / (tau_ * sampleRate_));
+            smoothingFactor_ = 1.0f - expf(-1.0f / (tau_ * calcRate_));
         };
     private:
-        float sampleRate_;
+        float calcRate_;
         float tau_;
         float smoothingFactor_;
         float prevOutput_=0.0f;

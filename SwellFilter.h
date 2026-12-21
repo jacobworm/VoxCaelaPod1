@@ -55,8 +55,9 @@ class SwellFilter
         void setPedalControl(float value);
         float getPedalControl();
         void setBandParameter(int band, BiquadParameter param, float value);
+        void setBiquadParameter(int band);
         void validateFilterParameters(SwellFilterParams& params);
-        void updateFilterCoefficients(int band);
+        //void updateFilterCoefficients(int band);
         float getBandParameter(int band, BiquadParameter param);
         SwellFilterParams getBandParameters(int band);
 

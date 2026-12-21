@@ -56,6 +56,7 @@ int main(void)
 	LEDcolors[6].Init(Color::PresetColor::WHITE);
 	LEDcolors[7].Init(Color::PresetColor::OFF);
 
+	
 	hw.Init();
 	hw.seed.StartLog(false); // Runs log, true makes application wait for USB connection before continuing
 	hw.SetAudioBlockSize(4); // number of samples handled per callback
@@ -84,7 +85,9 @@ int main(void)
 
 	hw.StartAdc();
 	hw.StartAudio(AudioCallback);
-
+	swellFilterL.Init(SAMPLE_RATE);
+	swellFilterR.Init(SAMPLE_RATE);
+	
 	while(1) {
 
 		// Buttons and encoder control:::::::::::
