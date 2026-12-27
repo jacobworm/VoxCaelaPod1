@@ -102,11 +102,12 @@ int main(void)
 
 	// Initialize AnalogControl object SwellPedal with ADC pointer and sample rate
 	SwellPedal.Init(hw.seed.adc.GetPtr(2), hw.AudioCallbackRate(), false, false, 0.002f); 
-
-	hw.StartAdc();
-	hw.StartAudio(AudioCallback);
 	swellFilterL.Init(SAMPLE_RATE);
 	swellFilterR.Init(SAMPLE_RATE);
+	
+	hw.StartAdc();
+	hw.StartAudio(AudioCallback);
+	
 
 	while(1) {
 

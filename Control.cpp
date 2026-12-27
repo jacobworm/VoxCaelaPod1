@@ -11,7 +11,7 @@ Control::~Control() {}
 
 void Control::setBand() {
     m_band++;
-    if (m_band >= Num_Bands) {
+    if (m_band >= Num_Bands + 1) { //Num_Bands + 1 used to access overall gain parameter
         m_band = 0;
     }
 }
@@ -41,60 +41,77 @@ void Control::setParameter() {
     }
 }
 void Control::increaseParameterValue(){
-    float currentValue = m_filterLeft->getBandParameter(m_band, m_param);
-    float newValue = currentValue;
+    if(m_band<Num_Bands){
+        float currentValue = m_filterLeft->getBandParameter(m_band, m_param);
+        float newValue = currentValue;
 
-    switch (m_param) {
-        case GAIN:
-            newValue += 0.1f; // Increase gain by 0.5 dB
-            break;
-        case FREQ:
-            newValue *= FREQ_INCREASE_FACTOR; // Increase frequency by the factor
-            break;
-        case Q:
-            newValue += 0.1f; // Increase Q by 0.1
-            break;
-        case G_RANGE:
-            newValue += 0.1f; // Increase gain range by 0.1 dB
-            break;
-        case F_RANGE:
-            newValue += 0.1f; // Increase frequency range by 0.1 octaves
-            break;
-        case Q_RANGE:
-            newValue += 0.1f; // Increase Q range by 0.1
-            break;    
+        switch (m_param) {
+            case GAIN:
+                newValue += 0.1f; // Increase gain by 0.5 dB
+                break;
+            case FREQ:
+                newValue *= FREQ_INCREASE_FACTOR; // Increase frequency by the factor
+                break;
+            case Q:
+                newValue += 0.1f; // Increase Q by 0.1
+                break;
+            case G_RANGE:
+                newValue += 0.1f; // Increase gain range by 0.1 dB
+                break;
+            case F_RANGE:
+                newValue += 0.1f; // Increase frequency range by 0.1 octaves
+                break;
+            case Q_RANGE:
+                newValue += 0.1f; // Increase Q range by 0.1
+                break;    
+        }
+
+        m_filterLeft->setBandParameter(m_band, m_param, newValue);
+        m_filterRight->setBandParameter(m_band, m_param, newValue);
+        }
+    else if (m_band == Num_Bands){ // Setting overall gain range
+        float gainRange = m_filterLeft->getGainRange_dB();
+        gainRange += 0.1f;
+        m_filterLeft->setGainRange_dB(gainRange);
+        m_filterRight->setGainRange_dB(gainRange);
     }
-
-    m_filterLeft->setBandParameter(m_band, m_param, newValue);
-    m_filterRight->setBandParameter(m_band, m_param, newValue);
+        
 }
 void Control::decreaseParameterValue(){
-    float currentValue = m_filterLeft->getBandParameter(m_band, m_param);
-    float newValue = currentValue;
+    if(m_band<Num_Bands){
+        float currentValue = m_filterLeft->getBandParameter(m_band, m_param);
+        float newValue = currentValue;
 
-    switch (m_param) {
-        case GAIN:
-            newValue -= 0.1f; // Decrease gain by 0.5 dB
-            break;
-        case FREQ:
-            newValue *= FREQ_DECREASE_FACTOR; // Decrease frequency by the factor
-            break;
-        case Q:
-            newValue -= 0.1f; // Decrease Q by 0.1
-            break;
-        case G_RANGE:
-            newValue -= 0.1f; // Decrease gain range by 0.5 dB
-            break;
-        case F_RANGE:
-            newValue -= 0.1f; // Decrease frequency range by 0.1 octaves
-            break;
-        case Q_RANGE:
-            newValue -= 0.1f; // Decrease Q range by 0.1
-            break;
+        switch (m_param) {
+            case GAIN:
+                newValue -= 0.1f; // Decrease gain by 0.5 dB
+                break;
+            case FREQ:
+                newValue *= FREQ_DECREASE_FACTOR; // Decrease frequency by the factor
+                break;
+            case Q:
+                newValue -= 0.1f; // Decrease Q by 0.1
+                break;
+            case G_RANGE:
+                newValue -= 0.1f; // Decrease gain range by 0.5 dB
+                break;
+            case F_RANGE:
+                newValue -= 0.1f; // Decrease frequency range by 0.1 octaves
+                break;
+            case Q_RANGE:
+                newValue -= 0.1f; // Decrease Q range by 0.1
+                break;
+        }
+
+        m_filterLeft->setBandParameter(m_band, m_param, newValue);
+        m_filterRight->setBandParameter(m_band, m_param, newValue);
     }
-
-    m_filterLeft->setBandParameter(m_band, m_param, newValue);
-    m_filterRight->setBandParameter(m_band, m_param, newValue);
+    else if (m_band == Num_Bands){ // Setting overall gain range
+        float gainRange = m_filterLeft->getGainRange_dB();
+        gainRange -= 0.1f;
+        m_filterLeft->setGainRange_dB(gainRange);
+        m_filterRight->setGainRange_dB(gainRange);
+    }
 }
 void Control::printParameters() const {
     for (int band = 0; band < Num_Bands; ++band) {
@@ -103,6 +120,9 @@ void Control::printParameters() const {
         m_hw->seed.PrintLine("Gain: %.2f dB, Freq: %.2f Hz, Q: %.2f, Gain Range: %.2f dB, Freq Range: %.2f octaves, Q Range: %.2f", 
             params.gain, params.freq, params.Q, params.g_range, params.f_range, params.q_range);
     }
+    float gainRange = m_filterLeft->getGainRange_dB();
+    m_hw->seed.PrintLine("Gain range: %.2f dB", gainRange);
+
     const char* paramName;
     switch (m_param) {
         case GAIN:
@@ -128,18 +148,23 @@ void Control::printParameters() const {
             break;
     }
     const char* bandType = 
-    (m_band == 0) ? "Low pass" : 
+    (m_band == 0) ? "High pass" : 
     (m_band == 1) ? "Low shelving" : 
     (m_band == 2) ? "Peak 1" : 
     (m_band == 3) ? "Peak 2" : 
     (m_band == 4) ? "Peak 3" : 
     (m_band == 5) ? "High shelving" : 
-    (m_band == 6) ? "High pass" : 
+    (m_band == 6) ? "Low pass" :
+    (m_band == 7) ? "Overall gain range" : 
     "Unknown";
-
-    m_hw->seed.PrintLine("Current Band: %d %s, Current Parameter: %s", m_band, bandType, paramName);
+    if(m_band<Num_Bands){
+        m_hw->seed.PrintLine("Current Band: %d %s, Current Parameter: %s", m_band, bandType, paramName);
+    }
+    else{
+        m_hw->seed.PrintLine("Current Parameter: %s", bandType);
+    }
+    
     float pedalControl = m_filterLeft->getPedalControl();
-
     //float pedalControl = m_filterLeft->getPedalControl();
     m_hw->seed.PrintLine("Swell control: " FLT_FMT3, FLT_VAR3(pedalControl)); // For printing floats. 
 

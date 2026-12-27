@@ -43,7 +43,7 @@ void SwellFilter::Init(float sampleRate)
 float SwellFilter::Process(float input)
 {
     float sample = input;
-    float gain_dB = gainSmoother_.Process(pedalControl_ * gain_range_dB);
+    float gain_dB = gainSmoother_.Process((1-pedalControl_) * gain_range_dB);
     float gain_lin = pow(10,(gain_dB*0.05));
 
     for (int i = 0; i < Num_Bands; i++) // Process input trough cascaded biquad filters
@@ -175,7 +175,7 @@ void SwellFilter::setGainRange_dB(float gain){
 }
 
 float SwellFilter::getGainRange_dB(){
-    return gain_dB_target;
+    return gain_range_dB;
 }
 
 void SwellFilter::setBiquadParameter(int band){ // Sets parameters for Biquads including pedalControl modulation

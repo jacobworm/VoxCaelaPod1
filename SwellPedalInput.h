@@ -14,6 +14,9 @@ public:
         // Get the current value of the swell pedal input and normalize it to a range of 0.0 to 1.0
         // Called once per audio callback to update the pedal value
         float rawValue = m_swellPedal->Process();
+        if (rawValue > 0.998){
+            rawValue=1.0f;
+        }
         float span = m_adcMax - m_adcMin;
         if (span > 0.01f) { // Avoid division by zero and ensure a valid range
             float normalizedValue = (rawValue - m_adcMin) / span;

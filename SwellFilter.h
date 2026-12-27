@@ -74,12 +74,12 @@ class SwellFilter
         BiQuadFilter m_BiquadFilter[Num_Bands];
         
         SwellFilterParams m_SwellFilterParams[Num_Bands] = {
-            { 0.0f, 20.0f, 0.2f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 20.0f, 0.7071f, 0.0f, 0.0f, 0.0f },
             { 0.0f, 200.0f, 1.0f, 0.0f, 0.0f, 0.0f },
             { 0.0f, 400.0f, 1.0f, 0.0f, 0.0f, 0.0f },
             { 0.0f, 800.0f, 1.0f, 0.0f, 0.0f, 0.0f },
             { 0.0f, 1600.0f, 1.0f, 0.0f, 0.0f, 0.0f },
             { 0.0f, 3200.0f, 1.0f, 0.0f, 0.0f, 0.0f },
-            { 0.0f, 6400.0f, 0.2f, 0.0f, 0.0f, 0.0f }
+            { 0.0f, 20000.0f, 0.7071f, 0.0f, 0.0f, 0.0f }
         };
 };        

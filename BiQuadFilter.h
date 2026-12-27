@@ -26,6 +26,7 @@ class BiQuadFilter
             Init(sampleRate_,LOWPASS);
         };
         ~BiQuadFilter(){};
+        
         void Init(float sampleRate, filterType type){
             currentFilterType_ = type;
             sampleRate_ = sampleRate; // Initialisere til fladt filter
@@ -42,6 +43,11 @@ class BiQuadFilter
                 //coeffSmootherA[i].Init(sampleRate_);
                 //coeffSmootherB[i].Init(sampleRate_);
             }
+            //updateRate_ = sampleRate_ / samplesPrUpdate_;
+            // Init af smoothing... Virker fint uden. Blot langsommere smoothing
+            gainSmoother_.Init(updateRate_);
+            freqSmoother_.Init(updateRate_);
+            qSmoother_.Init(updateRate_);
         };
 
         void setBiquadParams(float gain, float frequency, float q){
@@ -51,7 +57,7 @@ class BiQuadFilter
         }
 
         float Process(float input){
-            updateCounter++;
+            //updateCounter++;
             if(updateCounter >= samplesPrUpdate_) { //if((updateCounter >= samplesPrUpdate_) && (updateCounter % samplesPrUpdate_ == 0)) {
                 // Update coefficients here if needed
                 updateFilterCoefficients(); // Call the function to update coefficients
@@ -90,8 +96,8 @@ class BiQuadFilter
         }
         void calcLowPassCoeffs(float freq, float Q, float gain){
             float w0 = 2.0 * PI * freq / sampleRate_;
-            float alpha = sin(w0) / (2.0 * Q);
-            float cos_w0 = cos(w0);
+            float alpha = sinf(w0) / (2.0 * Q);
+            float cos_w0 = cosf(w0);
             //float A = pow(10.0, gain / 40.0);
 
             b[0] = (1.0 - cos_w0) / 2.0;
@@ -110,8 +116,8 @@ class BiQuadFilter
         };
         void calcHighPassCoeffs(float freq, float Q, float gain){
             float w0 = 2.0 * PI * freq / sampleRate_;
-            float alpha = sin(w0) / (2.0 * Q);
-            float cos_w0 = cos(w0);
+            float alpha = sinf(w0) / (2.0 * Q);
+            float cos_w0 = cosf(w0);
             //float A = pow(10.0, gain / 40.0);
 
             b[0] = (1.0 + cos_w0) / 2.0;
@@ -130,9 +136,9 @@ class BiQuadFilter
         };
         void calcPeakingCoeffs(float freq, float Q, float gain){
             float w0 = 2.0 * PI * freq / sampleRate_;
-            float alpha = sin(w0) / (2.0 * Q);
-            float cos_w0 = cos(w0);
-            float A = pow(10.0, gain / 40.0);
+            float alpha = sinf(w0) / (2.0 * Q);
+            float cos_w0 = cosf(w0);
+            float A = powf(10.0, gain / 40.0);
 
             b[0] = 1.0 + alpha * A;
 			b[1] = -2.0 * cos_w0;
@@ -150,9 +156,9 @@ class BiQuadFilter
         };
         void calcLowShelfCoeffs(float freq, float Q, float gain){
             float w0 = 2.0 * PI * freq / sampleRate_;
-            float alpha = sin(w0) / (2.0 * Q);
-            float cos_w0 = cos(w0);
-            float A = pow(10.0, gain / 40.0);
+            float alpha = sinf(w0) / (2.0 * Q);
+            float cos_w0 = cosf(w0);
+            float A = powf(10.0, gain / 40.0);
             float sqrtA = sqrt(A);
 
             b[0] = A * ((A + 1.0) - (A - 1.0) * cos_w0 + 2.0 * sqrtA * alpha);
@@ -173,14 +179,14 @@ class BiQuadFilter
             float w0 = 2.0 * PI * freq / sampleRate_;
             float alpha = sin(w0) / (2.0 * Q);
             float cos_w0 = cos(w0);
-            float A = pow(10.0, gain / 40.0);
+            float A = powf(10.0, gain / 40.0);
             float sqrtA = sqrt(A);
 
             b[0] = A * ((A + 1.0) + (A - 1.0) * cos_w0 + 2.0 * sqrtA * alpha);
             b[1] = -2.0 * A * ((A - 1.0) + (A + 1.0) * cos_w0);
             b[2] = A * ((A + 1.0) + (A - 1.0) * cos_w0 - 2.0 * sqrtA * alpha);
-            a[0] = (A + 1.0) + (A - 1.0) * cos_w0 + 2.0 * sqrtA * alpha;
-            a[1] = -2.0 * ((A - 1.0) - (A + 1.0) * cos_w0);
+            a[0] = (A + 1.0) - (A - 1.0) * cos_w0 + 2.0 * sqrtA * alpha;
+            a[1] = 2.0 * ((A - 1.0) - (A + 1.0) * cos_w0);
             a[2] = (A + 1.0) - (A - 1.0) * cos_w0 - 2.0 * sqrtA * alpha;
 
             float a_0_inv = 1/a[0]; // Store the inverse of a[0] for normalization
