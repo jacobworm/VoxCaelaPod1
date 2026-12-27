@@ -8,12 +8,12 @@ using namespace daisysp;
 class SwellPedalInput
 {
 public:
-    SwellPedalInput(AnalogControl *pedalInput):m_pedalInput(pedalInput){}
+    SwellPedalInput(AnalogControl *swellPedal):m_swellPedal(swellPedal){}
     ~SwellPedalInput(){};
     float updatePedalValue() {
         // Get the current value of the swell pedal input and normalize it to a range of 0.0 to 1.0
         // Called once per audio callback to update the pedal value
-        float rawValue = m_pedalInput->Process();
+        float rawValue = m_swellPedal->Process();
         float span = m_adcMax - m_adcMin;
         if (span > 0.01f) { // Avoid division by zero and ensure a valid range
             float normalizedValue = (rawValue - m_adcMin) / span;
@@ -33,7 +33,7 @@ public:
         float minValue = 1.0f;
         float maxValue = 0.0f;
         for (int i = 0; i < 800; i++) {
-            float value = m_pedalInput->Process();
+            float value = m_swellPedal->Process();
             if (value < minValue) {
                 minValue = value;
             }
@@ -51,5 +51,5 @@ private:
     float m_adcMax = 1.0f;
     float m_pedalValue = 0.0f;
     //DaisyPod *hw;
-    AnalogControl *m_pedalInput;
+    AnalogControl *m_swellPedal;
 };

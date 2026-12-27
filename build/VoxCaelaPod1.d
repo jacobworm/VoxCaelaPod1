@@ -225,7 +225,8 @@ build/VoxCaelaPod1.o: VoxCaelaPod1.cpp \
  ../../DaisySP//Source/Utility/metro.h \
  ../../DaisySP//Source/Utility/samplehold.h \
  ../../DaisySP//Source/Utility/smooth_random.h SwellFilter.h \
- BiQuadFilter.h CoeffSmoothing.h Control.h SwellPedalInput.h
+ BiQuadFilter.h CoeffSmoothing.h Control.h SwellPedalInput.h \
+ DelayLineBasic.h
 ../../libDaisy//Drivers/CMSIS-Device/ST/STM32H7xx/Include/stm32h7xx.h:
 ../../libDaisy//Drivers/CMSIS-Device/ST/STM32H7xx/Include/stm32h750xx.h:
 ../../libDaisy//Drivers/CMSIS_5/CMSIS/Core/Include/core_cm7.h:
@@ -492,3 +493,4 @@ BiQuadFilter.h:
 CoeffSmoothing.h:
 Control.h:
 SwellPedalInput.h:
+DelayLineBasic.h:

@@ -3,6 +3,7 @@
 #include "SwellFilter.h"
 #include "Control.h"
 #include "SwellPedalInput.h"
+#include "DelayLineBasic.h"
 
 using namespace daisy;
 using namespace daisysp;
@@ -15,6 +16,14 @@ static DaisyPod hw;
 
 static SwellFilter swellFilterL(SAMPLE_RATE);
 static SwellFilter swellFilterR(SAMPLE_RATE);
+
+int delayInSamples = 1000;
+static float delayBufferL[9600];
+static float delayBufferR[9600];
+static DelayLineBasic <float> delayLineL(delayBufferL,9600);
+static DelayLineBasic <float> delayLineR(delayBufferR,9600);
+
+
 static Control control(&swellFilterL, &swellFilterR, &hw);
 
 static BiquadParameter m_param;
@@ -36,11 +45,21 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
 
 	for (size_t i = 0; i < size; i++)
 	{
-		out[0][i] = swellFilterL.Process(in[0][i]);
-		out[1][i] = swellFilterR.Process(in[1][i]);
+		// Filtering, no delay:
+		// out[0][i] = swellFilterL.Process(in[0][i]);
+		// out[1][i] = swellFilterR.Process(in[1][i]);
+
 		// Pass trough for testing
 		//out[0][i] = (in[0][i]);
 		//out[1][i] = (in[1][i]);
+
+		// Filtering and delay:
+		delayLineL.write(in[0][i]);
+		delayLineR.write(in[1][i]);
+		float sampleDlyL = delayLineL.read(delayInSamples);
+		float sampleDlyR = delayLineR.read(delayInSamples);
+		out[0][i] = swellFilterL.Process(sampleDlyL);
+		out[1][i] = swellFilterR.Process(sampleDlyR);
 	}	
 }
 
@@ -81,13 +100,14 @@ int main(void)
     hw.knob1.Init(hw.seed.adc.GetPtr(0), hw.AudioCallbackRate());
     hw.knob2.Init(hw.seed.adc.GetPtr(1), hw.AudioCallbackRate());
 
-	SwellPedal.Init(hw.seed.adc.GetPtr(2), hw.AudioCallbackRate(), false, false, 0.002f); // Initialize SwellPedal with ADC pointer and sample rate
+	// Initialize AnalogControl object SwellPedal with ADC pointer and sample rate
+	SwellPedal.Init(hw.seed.adc.GetPtr(2), hw.AudioCallbackRate(), false, false, 0.002f); 
 
 	hw.StartAdc();
 	hw.StartAudio(AudioCallback);
 	swellFilterL.Init(SAMPLE_RATE);
 	swellFilterR.Init(SAMPLE_RATE);
-	
+
 	while(1) {
 
 		// Buttons and encoder control:::::::::::
@@ -126,7 +146,7 @@ int main(void)
 		m_param = control.getCurrentParameter();
 		switch (m_param) {
         case GAIN:
-            hw.led2.SetColor(LEDcolors[0]); // Set LED2 to RED for FREQ
+            hw.led2.SetColor(LEDcolors[0]); // Set LED2 to RED for GAIN
             break;
         case FREQ:
             hw.led2.SetColor(LEDcolors[1]); // Set LED2 to GREEN for FREQ
@@ -135,13 +155,13 @@ int main(void)
             hw.led2.SetColor(LEDcolors[2]); // Set LED2 to BLUE for Q
             break;        
         case G_RANGE:
-            hw.led2.SetColor(LEDcolors[3]); // Set LED2 to GOLD for F_RANGE
+            hw.led2.SetColor(LEDcolors[3]); // Set LED2 to GOLD for G_RANGE
             break;
         case F_RANGE:
-            hw.led2.SetColor(LEDcolors[4]); // Set LED2 to PURPLE for Q_RANGE
+            hw.led2.SetColor(LEDcolors[4]); // Set LED2 to PURPLE for F_RANGE
             break;
         case Q_RANGE:
-            hw.led2.SetColor(LEDcolors[5]); // Set LED2 to ORANGE for G_RANGE
+            hw.led2.SetColor(LEDcolors[5]); // Set LED2 to ORANGE for Q_RANGE
             break;
 		}
 		// LED control, led1, Band selection
@@ -175,7 +195,6 @@ int main(void)
 			counter = 0; // Reset counter after printing
 		}
 		counter++;
-
 		//wait 1 ms
         //System::Delay(100);
 	}

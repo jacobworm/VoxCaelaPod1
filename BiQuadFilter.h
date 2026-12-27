@@ -2,7 +2,6 @@
 #include <cmath>
 #include "CoeffSmoothing.h"
 
-
 enum filterType {
     LOWPASS, 
     LOWSHELF, 
@@ -67,6 +66,28 @@ class BiQuadFilter
             updateCounter++;
             return output;
         };
+        void updateFilterCoefficients(){
+            float smoothedGain = gainSmoother_.Process(targetGain_);
+            float smoothedFreq = freqSmoother_.Process(targetFreq_);
+            float smoothedQ = qSmoother_.Process(targetQ_);
+            switch (currentFilterType_) {
+                case LOWPASS:
+                    calcLowPassCoeffs(smoothedFreq, smoothedQ, smoothedGain);
+                    break;
+                case HIGHPASS:
+                    calcHighPassCoeffs(smoothedFreq, smoothedQ, smoothedGain);
+                    break;
+                case PEAK:
+                    calcPeakingCoeffs(smoothedFreq, smoothedQ, smoothedGain);
+                    break;
+                case LOWSHELF:
+                    calcLowShelfCoeffs(smoothedFreq, smoothedQ, smoothedGain);
+                    break;
+                case HIGHSHELF:
+                    calcHighShelfCoeffs(smoothedFreq, smoothedQ, smoothedGain);
+                    break;
+            }    
+        }
         void calcLowPassCoeffs(float freq, float Q, float gain){
             float w0 = 2.0 * PI * freq / sampleRate_;
             float alpha = sin(w0) / (2.0 * Q);
@@ -132,13 +153,14 @@ class BiQuadFilter
             float alpha = sin(w0) / (2.0 * Q);
             float cos_w0 = cos(w0);
             float A = pow(10.0, gain / 40.0);
+            float sqrtA = sqrt(A);
 
-            b[0] = A * ((A + 1.0) - (A - 1.0) * cos_w0 + 2.0 * sqrt(A) * alpha);
+            b[0] = A * ((A + 1.0) - (A - 1.0) * cos_w0 + 2.0 * sqrtA * alpha);
             b[1] = 2.0 * A * ((A - 1.0) - (A + 1.0) * cos_w0);
-            b[2] = A * ((A + 1.0) - (A - 1.0) * cos_w0 - 2.0 * sqrt(A) * alpha);
-            a[0] = (A + 1.0) + (A - 1.0) * cos_w0 + 2.0 * sqrt(A) * alpha;
+            b[2] = A * ((A + 1.0) - (A - 1.0) * cos_w0 - 2.0 * sqrtA * alpha);
+            a[0] = (A + 1.0) + (A - 1.0) * cos_w0 + 2.0 * sqrtA * alpha;
             a[1] = -2.0 * ((A - 1.0) + (A + 1.0) * cos_w0);
-            a[2] = (A + 1.0) + (A - 1.0) * cos_w0 - 2.0 * sqrt(A) * alpha;
+            a[2] = (A + 1.0) + (A - 1.0) * cos_w0 - 2.0 * sqrtA * alpha;
 
             float a_0_inv = 1/a[0]; // Store the inverse of a[0] for normalization
             // Normalize coefficients
@@ -152,13 +174,14 @@ class BiQuadFilter
             float alpha = sin(w0) / (2.0 * Q);
             float cos_w0 = cos(w0);
             float A = pow(10.0, gain / 40.0);
+            float sqrtA = sqrt(A);
 
-            b[0] = A * ((A + 1.0) + (A - 1.0) * cos_w0 + 2.0 * sqrt(A) * alpha);
+            b[0] = A * ((A + 1.0) + (A - 1.0) * cos_w0 + 2.0 * sqrtA * alpha);
             b[1] = -2.0 * A * ((A - 1.0) + (A + 1.0) * cos_w0);
-            b[2] = A * ((A + 1.0) + (A - 1.0) * cos_w0 - 2.0 * sqrt(A) * alpha);
-            a[0] = (A + 1.0) + (A - 1.0) * cos_w0 + 2.0 * sqrt(A) * alpha;
+            b[2] = A * ((A + 1.0) + (A - 1.0) * cos_w0 - 2.0 * sqrtA * alpha);
+            a[0] = (A + 1.0) + (A - 1.0) * cos_w0 + 2.0 * sqrtA * alpha;
             a[1] = -2.0 * ((A - 1.0) - (A + 1.0) * cos_w0);
-            a[2] = (A + 1.0) - (A - 1.0) * cos_w0 - 2.0 * sqrt(A) * alpha;
+            a[2] = (A + 1.0) - (A - 1.0) * cos_w0 - 2.0 * sqrtA * alpha;
 
             float a_0_inv = 1/a[0]; // Store the inverse of a[0] for normalization
             // Normalize coefficients
@@ -167,29 +190,8 @@ class BiQuadFilter
                 a[i] *= a_0_inv;
             }
         };
-        void updateFilterCoefficients(){
-            float smoothedGain = gainSmoother_.Process(targetGain_);
-            float smoothedFreq = freqSmoother_.Process(targetFreq_);
-            float smoothedQ = qSmoother_.Process(targetQ_);
-            switch (currentFilterType_) {
-                case LOWPASS:
-                    calcLowPassCoeffs(smoothedFreq, smoothedQ, smoothedGain);
-                    break;
-                case HIGHPASS:
-                    calcHighPassCoeffs(smoothedFreq, smoothedQ, smoothedGain);
-                    break;
-                case PEAK:
-                    calcPeakingCoeffs(smoothedFreq, smoothedQ, smoothedGain);
-                    break;
-                case LOWSHELF:
-                    calcLowShelfCoeffs(smoothedFreq, smoothedQ, smoothedGain);
-                    break;
-                case HIGHSHELF:
-                    calcHighShelfCoeffs(smoothedFreq, smoothedQ, smoothedGain);
-                    break;
-            }    
-        }
-private:
+        
+    private:
         float targetQ_=1.0f;
         float targetFreq_=1000.0f;
         float targetGain_=0.0f;

@@ -34,8 +34,7 @@ void Control::setParameter() {
             break;
         case F_RANGE:
             m_param = Q_RANGE;
-            break;
-        
+            break;        
         default:
             m_param = FREQ; // Default to FREQ if somehow an invalid parameter is selected
             break;
@@ -139,6 +138,12 @@ void Control::printParameters() const {
     "Unknown";
 
     m_hw->seed.PrintLine("Current Band: %d %s, Current Parameter: %s", m_band, bandType, paramName);
+    float pedalControl = m_filterLeft->getPedalControl();
+
+    //float pedalControl = m_filterLeft->getPedalControl();
+    m_hw->seed.PrintLine("Swell control: " FLT_FMT3, FLT_VAR3(pedalControl)); // For printing floats. 
+
+    //m_hw->seed.PrintLine("Swell control: %d", pedalControl);
     //m_hw->seed.PrintLine("Current Band: %d, Current Parameter: %d", m_band, static_cast<int>(m_param));
     m_hw->seed.PrintLine("--------------------------------------------------");
 }

@@ -10,13 +10,12 @@ enum BiquadParameter {
     G_RANGE = 3,
     F_RANGE = 4,
     Q_RANGE = 5
-    
 };
 
 #define MAX_FREQ		20000.0
 #define MIN_FREQ        10.0
 #define MAX_Q			20.0
-#define MIN_Q        	1.0
+#define MIN_Q        	0.2
 #define MAX_GAIN 		18.0
 #define MIN_GAIN 		-18.0
 #define MAX_F_RANGE		2.0 // allowing for a frequency range of two octaves upwards
@@ -59,21 +58,28 @@ class SwellFilter
         void validateFilterParameters(SwellFilterParams& params);
         //void updateFilterCoefficients(int band);
         float getBandParameter(int band, BiquadParameter param);
+        void setGainRange_dB(float gain_dB);
+        float getGainRange_dB();
         SwellFilterParams getBandParameters(int band);
 
     private:
         float sampleRate_;
         float pedalControl_ = 1.0f; // Default value for pedal control (no effect)
-
+        
+        float gain_range_dB = 0.0f;
+        float gain_dB_target = 0.0f;
+        float gain_lin_target = 1.0f;
+        CoeffSmoothing gainSmoother_;
+        
         BiQuadFilter m_BiquadFilter[Num_Bands];
-
+        
         SwellFilterParams m_SwellFilterParams[Num_Bands] = {
-            { 0.0f, 20.0f, 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 20.0f, 0.2f, 0.0f, 0.0f, 0.0f },
             { 0.0f, 200.0f, 1.0f, 0.0f, 0.0f, 0.0f },
             { 0.0f, 400.0f, 1.0f, 0.0f, 0.0f, 0.0f },
             { 0.0f, 800.0f, 1.0f, 0.0f, 0.0f, 0.0f },
             { 0.0f, 1600.0f, 1.0f, 0.0f, 0.0f, 0.0f },
             { 0.0f, 3200.0f, 1.0f, 0.0f, 0.0f, 0.0f },
-            { 0.0f, 6400.0f, 1.0f, 0.0f, 0.0f, 0.0f }
+            { 0.0f, 6400.0f, 0.2f, 0.0f, 0.0f, 0.0f }
         };
 };        
