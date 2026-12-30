@@ -4,6 +4,8 @@
 #include "Control.h"
 #include "SwellPedalInput.h"
 #include "DelayLineBasic.h"
+#include <array>
+#include <cstring>
 
 using namespace daisy;
 using namespace daisysp;
@@ -36,6 +38,59 @@ AnalogControl SwellPedal;
 SwellPedalInput swellPedalInput(&SwellPedal);
 volatile float swellPedalValue = 1.0f; // Default value for swell pedal (no effect)
 
+// For storring presets
+struct settings {
+    std::array<SwellFilterParams, 7> bandParams;
+    float gainRange_dB;
+};
+
+struct storedStruct {
+    //settings settings_;
+	uint32_t version_nr = 1;
+	uint32_t activePreset = 0;
+	std::array<settings, 4> storedSettings;
+
+	// Overload af != operator:
+	bool operator!=(const storedStruct& other)const{
+		return std::memcmp(this, &other, sizeof(storedStruct))!=0;
+	}
+
+    
+};
+
+std::array<settings, 4> loadedSettings; // variable to hold settings loaded from persistent storage.
+uint32_t activePreset = 0;
+
+PersistentStorage<storedStruct> storage(hw.seed.qspi);
+
+bool should_save = false;
+
+void Load(){
+	storedStruct &localStorage = storage.GetSettings(); // Gets pointer to stored struct
+	loadedSettings = localStorage.storedSettings; // Loads stored settings
+	activePreset = localStorage.activePreset; // Loads number of active preset.
+	for (int i=0; i<Num_Bands; i++){ // Setting filters with loaded values.
+		//loadedSettings[activePreset].bandParams[i]=swellFilterL.getBandParameters(i);
+		swellFilterL.setBandParameters(i,loadedSettings[activePreset].bandParams[i]);
+		swellFilterR.setBandParameters(i,loadedSettings[activePreset].bandParams[i]);
+		swellFilterL.setGainRange_dB(loadedSettings[activePreset].gainRange_dB);
+		swellFilterR.setGainRange_dB(loadedSettings[activePreset].gainRange_dB);
+	}
+}
+
+void Save(){
+	//Update active preset in variable loadedSettings
+	for (int i=0; i<Num_Bands; i++){
+		loadedSettings[activePreset].bandParams[i]=swellFilterL.getBandParameters(i);
+	}
+	loadedSettings[activePreset].gainRange_dB=swellFilterL.getGainRange_dB();	
+	storedStruct &localStorage = storage.GetSettings();  // Gets pointer to stored struct	
+	localStorage.storedSettings = loadedSettings; // Updating the localStorage settings with the updated loadedSettings
+	localStorage.activePreset = activePreset;
+	storage.Save(); // storing localStorage to storage
+}
+
+
 void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, size_t size)
 {
 	hw.ProcessAnalogControls();
@@ -45,21 +100,21 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
 
 	for (size_t i = 0; i < size; i++)
 	{
-		// Filtering, no delay:
-		// out[0][i] = swellFilterL.Process(in[0][i]);
-		// out[1][i] = swellFilterR.Process(in[1][i]);
+		//Filtering, no delay:
+		out[0][i] = swellFilterL.Process(in[0][i]);
+		out[1][i] = swellFilterR.Process(in[1][i]);
 
 		// Pass trough for testing
 		//out[0][i] = (in[0][i]);
 		//out[1][i] = (in[1][i]);
 
 		// Filtering and delay:
-		delayLineL.write(in[0][i]);
-		delayLineR.write(in[1][i]);
-		float sampleDlyL = delayLineL.read(delayInSamples);
-		float sampleDlyR = delayLineR.read(delayInSamples);
-		out[0][i] = swellFilterL.Process(sampleDlyL);
-		out[1][i] = swellFilterR.Process(sampleDlyR);
+		// delayLineL.write(in[0][i]);
+		// delayLineR.write(in[1][i]);
+		// float sampleDlyL = delayLineL.read(delayInSamples);
+		// float sampleDlyR = delayLineR.read(delayInSamples);
+		// out[0][i] = swellFilterL.Process(sampleDlyL);
+		// out[1][i] = swellFilterR.Process(sampleDlyR);
 	}	
 }
 
@@ -104,7 +159,31 @@ int main(void)
 	SwellPedal.Init(hw.seed.adc.GetPtr(2), hw.AudioCallbackRate(), false, false, 0.002f); 
 	swellFilterL.Init(SAMPLE_RATE);
 	swellFilterR.Init(SAMPLE_RATE);
+
+	// Initialize storage with default settings (Could be moved to a storageInit function.)
+
+	SwellFilterParams default_SwellFilterParams[Num_Bands] = {
+            { 0.0f, 20.0f, 0.7071f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 200.0f, 0.7f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 400.0f, 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 800.0f, 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1600.0f, 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 3200.0f, 0.7f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 20000.0f, 0.7071f, 0.0f, 0.0f, 0.0f }
+        };
 	
+	std::array<settings, 4> defaultSettings;
+	for(int i=0; i < 4; i++){
+		defaultSettings[i].gainRange_dB=0.0f;
+		for (int j=0; j < Num_Bands; j++){
+			defaultSettings[i].bandParams[j]=default_SwellFilterParams[j];
+		}
+	}
+	storedStruct defaultStoredStruct;
+	defaultStoredStruct.storedSettings = defaultSettings;
+	storage.Init(defaultStoredStruct);
+	Load(); //Settings from storage are loaded and set in SwellFilters
+
 	hw.StartAdc();
 	hw.StartAudio(AudioCallback);
 	
@@ -140,6 +219,16 @@ int main(void)
 			swellPedalInput.calibratePedal();
 		}
 		
+		if(hw.button1.Pressed() && hw.encoder.RisingEdge()){
+			Save();
+			for(int i = 0; i<5; i++){
+				hw.led2.SetColor(LEDcolors[0]); hw.UpdateLeds();
+				System::Delay(500);
+				hw.led2.SetColor(LEDcolors[1]); hw.UpdateLeds();
+				System::Delay(500);
+			}
+		}
+
 		// LED control:::::::::::::::::::::::::::
 
 		hw.ClearLeds();

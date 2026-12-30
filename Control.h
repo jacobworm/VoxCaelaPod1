@@ -2,6 +2,7 @@
 
 #include "SwellFilter.h"
 #include "daisy_pod.h"
+#include <array>
 
 using namespace daisy;
 

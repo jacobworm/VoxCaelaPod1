@@ -128,7 +128,12 @@ void SwellFilter::setBandParameter(int band, BiquadParameter param, float value)
             // }
         }
     }
-            
+void SwellFilter::setBandParameters(int band, SwellFilterParams params){
+    validateFilterParameters(params);    
+    m_SwellFilterParams[band]=params;
+    setBiquadParameter(band);    
+}
+
 void SwellFilter::validateFilterParameters(SwellFilterParams& params) {
     if (params.gain > MAX_GAIN)
 		params.gain = MAX_GAIN;

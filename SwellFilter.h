@@ -1,7 +1,8 @@
 #pragma once
+#include "BiQuadFilter.h"
 
 #define Num_Bands 7
-#include "BiQuadFilter.h"
+
 
 enum BiquadParameter {
     GAIN = 0,
@@ -43,6 +44,8 @@ typedef struct _SwellFilterParams
     float q_range;
 } SwellFilterParams;
 
+
+
 class SwellFilter
 {
     public:
@@ -54,6 +57,7 @@ class SwellFilter
         void setPedalControl(float value);
         float getPedalControl();
         void setBandParameter(int band, BiquadParameter param, float value);
+        void setBandParameters(int band, SwellFilterParams param);
         void setBiquadParameter(int band);
         void validateFilterParameters(SwellFilterParams& params);
         //void updateFilterCoefficients(int band);
