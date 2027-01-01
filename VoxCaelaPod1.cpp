@@ -48,6 +48,8 @@ struct storedStruct {
     //settings settings_;
 	uint32_t version_nr = 1;
 	uint32_t activePreset = 0;
+	//float swellPedalMin = 0.0f;
+	//float swellPedalMax = 1.0f;
 	std::array<settings, 4> storedSettings;
 
 	// Overload af != operator:
@@ -101,20 +103,20 @@ void AudioCallback(AudioHandle::InputBuffer in, AudioHandle::OutputBuffer out, s
 	for (size_t i = 0; i < size; i++)
 	{
 		//Filtering, no delay:
-		out[0][i] = swellFilterL.Process(in[0][i]);
-		out[1][i] = swellFilterR.Process(in[1][i]);
+		// out[0][i] = swellFilterL.Process(in[0][i]);
+		// out[1][i] = swellFilterR.Process(in[1][i]);
 
 		// Pass trough for testing
-		//out[0][i] = (in[0][i]);
-		//out[1][i] = (in[1][i]);
+		// out[0][i] = (in[0][i]);
+		// out[1][i] = (in[1][i]);
 
 		// Filtering and delay:
-		// delayLineL.write(in[0][i]);
-		// delayLineR.write(in[1][i]);
-		// float sampleDlyL = delayLineL.read(delayInSamples);
-		// float sampleDlyR = delayLineR.read(delayInSamples);
-		// out[0][i] = swellFilterL.Process(sampleDlyL);
-		// out[1][i] = swellFilterR.Process(sampleDlyR);
+		delayLineL.write(in[0][i]);
+		delayLineR.write(in[1][i]);
+		float sampleDlyL = delayLineL.read(delayInSamples);
+		float sampleDlyR = delayLineR.read(delayInSamples);
+		out[0][i] = swellFilterL.Process(sampleDlyL);
+		out[1][i] = swellFilterR.Process(sampleDlyR);
 	}	
 }
 
@@ -186,6 +188,23 @@ int main(void)
 
 	hw.StartAdc();
 	hw.StartAudio(AudioCallback);
+
+	// Calibrate swell pedal if both buttons pressed on startup:
+	System::Delay(1000); // Let hardware stabilise
+	// Giv debounce 50 ms til at registrere knapperne ved opstart
+	for (int i = 0; i < 50; i++) {
+		hw.ProcessDigitalControls();
+		System::Delay(1);
+	}
+	if((hw.button1.Pressed() && hw.button2.Pressed()) || (hw.button2.RisingEdge() && hw.button1.RisingEdge())) { // By pressing both buttons at the same time, callibrate the swell pedal input
+		hw.led1.SetColor(LEDcolors[2]); // Set LED1 to BLUE
+		hw.led2.SetColor(LEDcolors[2]); // Set LED1 to BLUE
+		hw.UpdateLeds();
+		swellPedalInput.calibratePedal();
+		hw.seed.PrintLine("Callibration in process");
+		System::Delay(3000);
+	}
+
 	
 
 	while(1) {
@@ -214,9 +233,6 @@ int main(void)
 		// Button 2 control, Parameter selection
 		if (hw.button2.RisingEdge()) {
 			control.setParameter();
-		}
-		if((hw.button1.Pressed() && hw.button2.RisingEdge()) || (hw.button2.Pressed() && hw.button1.RisingEdge())) { // By pressing both buttons at the same time, callibrate the swell pedal input
-			swellPedalInput.calibratePedal();
 		}
 		
 		if(hw.button1.Pressed() && hw.encoder.RisingEdge()){

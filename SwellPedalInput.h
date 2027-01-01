@@ -36,7 +36,7 @@ public:
         float minValue = 1.0f;
         float maxValue = 0.0f;
         for (int i = 0; i < 800; i++) {
-            float value = m_swellPedal->Process();
+            float value = m_swellPedal->Value(); // Does not call process as it is called by the audio callback with the correct rate for the internal filtering.
             if (value < minValue) {
                 minValue = value;
             }
@@ -48,6 +48,12 @@ public:
         m_adcMin = minValue;
         m_adcMax = maxValue;
     };
+    float getMin(){
+        return m_adcMin;
+    }
+    float getMax(){
+        return m_adcMax;
+    }
     
 private:
     float m_adcMin = 0.0f;
