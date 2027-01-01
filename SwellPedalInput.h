@@ -54,7 +54,16 @@ public:
     float getMax(){
         return m_adcMax;
     }
-    
+    void setMin(float newMin){
+        if(newMin<=1.0f || newMin<=0.0f){
+            m_adcMin = newMin;
+        }
+    }
+    void setMax(float newMax){
+        if(newMax<=1.0f || newMax<=0.0f){
+            m_adcMax = newMax;
+        }
+    }
 private:
     float m_adcMin = 0.0f;
     float m_adcMax = 1.0f;

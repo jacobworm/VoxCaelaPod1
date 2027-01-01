@@ -34,7 +34,7 @@ enum BiquadParameter {
 //     HIGHSHELF = 4
 // };
 
-typedef struct _SwellFilterParams
+struct SwellFilterParams
 {
     float gain;
     float freq;
@@ -42,7 +42,21 @@ typedef struct _SwellFilterParams
     float g_range;
     float f_range;
     float q_range;
-} SwellFilterParams;
+
+    bool operator==(const SwellFilterParams& other)const{
+		return 
+        gain == other.gain &&
+		freq == other.freq &&
+        Q == other.Q &&
+        g_range == other.g_range &&
+        f_range == other.f_range &&
+        q_range == other.q_range
+		;
+	}
+    bool operator!=(const SwellFilterParams& other)const{
+        return !(*this==other);
+    }
+};
 
 
 

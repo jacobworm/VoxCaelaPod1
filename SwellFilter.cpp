@@ -1,7 +1,5 @@
 #include "SwellFilter.h"
 
-
-
 SwellFilter::SwellFilter(float sampleRate)
 {
     sampleRate_ = sampleRate;

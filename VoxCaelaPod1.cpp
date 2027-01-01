@@ -13,25 +13,27 @@ using namespace daisysp;
 #define SAMPLE_RATE 		48000 // Set to 48000 or 96000
 #define NUM_COLORS 				8
 
+uint32_t software_version_nr = 2;
+
 static Color LEDcolors[NUM_COLORS];
 static DaisyPod hw;
 
 static SwellFilter swellFilterL(SAMPLE_RATE);
 static SwellFilter swellFilterR(SAMPLE_RATE);
 
+// Delay:
 int delayInSamples = 1000;
 static float delayBufferL[9600];
 static float delayBufferR[9600];
 static DelayLineBasic <float> delayLineL(delayBufferL,9600);
 static DelayLineBasic <float> delayLineR(delayBufferR,9600);
 
-
 static Control control(&swellFilterL, &swellFilterR, &hw);
 
 static BiquadParameter m_param;
 static int m_band;
 static int32_t  inc;
-//static float swellPedalValue = 1.0f; // Default value for swell pedal (no effect)
+
 int counter = 0; // Counter for printing parameters every 100 iterations
 
 AnalogControl SwellPedal;
@@ -42,22 +44,37 @@ volatile float swellPedalValue = 1.0f; // Default value for swell pedal (no effe
 struct settings {
     std::array<SwellFilterParams, 7> bandParams;
     float gainRange_dB;
+	// Overload af != operator:
+	bool operator==(const settings& other)const{
+		return bandParams == other.bandParams &&
+		gainRange_dB == other.gainRange_dB
+		;
+	}
+	bool operator!=(const settings& other)const{
+		return !(*this == other);
+	}
 };
 
 struct storedStruct {
     //settings settings_;
-	uint32_t version_nr = 1;
+	uint32_t version_nr = 2;
 	uint32_t activePreset = 0;
-	//float swellPedalMin = 0.0f;
-	//float swellPedalMax = 1.0f;
+	float swellPedalMin = 0.0f;
+	float swellPedalMax = 1.0f;
 	std::array<settings, 4> storedSettings;
 
 	// Overload af != operator:
+	bool operator==(const storedStruct& other)const{
+		return version_nr == other.version_nr &&
+		activePreset == other.activePreset &&
+		swellPedalMin == other.swellPedalMin &&
+		swellPedalMax == other.swellPedalMax &&
+		storedSettings == other.storedSettings;
+		//return std::memcmp(this, &other, sizeof(storedStruct))!=0;
+	}  
 	bool operator!=(const storedStruct& other)const{
-		return std::memcmp(this, &other, sizeof(storedStruct))!=0;
-	}
-
-    
+		return !(*this == other);
+	}  
 };
 
 std::array<settings, 4> loadedSettings; // variable to hold settings loaded from persistent storage.
@@ -69,8 +86,13 @@ bool should_save = false;
 
 void Load(){
 	storedStruct &localStorage = storage.GetSettings(); // Gets pointer to stored struct
+	if (localStorage.version_nr != software_version_nr){
+		storage.RestoreDefaults(); // Overwrites stored struct with default values
+	}	
 	loadedSettings = localStorage.storedSettings; // Loads stored settings
 	activePreset = localStorage.activePreset; // Loads number of active preset.
+	swellPedalInput.setMax(localStorage.swellPedalMax);
+	swellPedalInput.setMin(localStorage.swellPedalMin);
 	for (int i=0; i<Num_Bands; i++){ // Setting filters with loaded values.
 		//loadedSettings[activePreset].bandParams[i]=swellFilterL.getBandParameters(i);
 		swellFilterL.setBandParameters(i,loadedSettings[activePreset].bandParams[i]);
@@ -87,8 +109,11 @@ void Save(){
 	}
 	loadedSettings[activePreset].gainRange_dB=swellFilterL.getGainRange_dB();	
 	storedStruct &localStorage = storage.GetSettings();  // Gets pointer to stored struct	
+	localStorage.version_nr = software_version_nr;
 	localStorage.storedSettings = loadedSettings; // Updating the localStorage settings with the updated loadedSettings
 	localStorage.activePreset = activePreset;
+	localStorage.swellPedalMin = swellPedalInput.getMin();
+	localStorage.swellPedalMax = swellPedalInput.getMax();
 	storage.Save(); // storing localStorage to storage
 }
 
@@ -182,7 +207,11 @@ int main(void)
 		}
 	}
 	storedStruct defaultStoredStruct;
+	defaultStoredStruct.version_nr = software_version_nr;
+	defaultStoredStruct.activePreset = 0;
 	defaultStoredStruct.storedSettings = defaultSettings;
+	defaultStoredStruct.swellPedalMax=1.0f;
+	defaultStoredStruct.swellPedalMin=0.0f;
 	storage.Init(defaultStoredStruct);
 	Load(); //Settings from storage are loaded and set in SwellFilters
 
@@ -267,7 +296,7 @@ int main(void)
             hw.led2.SetColor(LEDcolors[4]); // Set LED2 to PURPLE for F_RANGE
             break;
         case Q_RANGE:
-            hw.led2.SetColor(LEDcolors[5]); // Set LED2 to ORANGE for Q_RANGE
+            hw.led2.SetColor(LEDcolors[5]); // Set LED2 to CYAN for Q_RANGE
             break;
 		}
 		// LED control, led1, Band selection
